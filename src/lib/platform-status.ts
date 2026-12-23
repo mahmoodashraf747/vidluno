@@ -15,16 +15,22 @@ export const PLATFORM_STATUS: Record<string, { state: PlatformState; note: Platf
     note: { en: "Public videos, every quality the post publishes", ar: "فيديوهات عامة، بكل الجودات اللي البوست بينشرها" },
   },
   instagram: {
-    state: "working",
-    note: { en: "Public reels and video posts", ar: "ريلز وبوستات فيديو عامة" },
+    state: "limited",
+    note: {
+      en: "Instagram is refusing this server's requests at the moment, so public reels fail here even though the same links work elsewhere",
+      ar: "إنستجرام بترفض طلبات السيرفر دلوقتي، فالريلز العامة بتفشل هنا مع إن نفس الروابط شغالة من شبكات تانية",
+    },
   },
   facebook: {
     state: "working",
     note: { en: "Public videos, SD and HD", ar: "فيديوهات عامة، SD وHD" },
   },
   youtube: {
-    state: "working",
-    note: { en: "Public videos", ar: "فيديوهات عامة" },
+    state: "limited",
+    note: {
+      en: "YouTube asks this server to prove it is not a bot, so public videos fail here at the moment",
+      ar: "يوتيوب بيطلب من السيرفر إثبات إنه مش بوت، فالفيديوهات العامة بتفشل هنا دلوقتي",
+    },
   },
   x: {
     state: "testing",
