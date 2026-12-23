@@ -350,6 +350,22 @@ export async function extractInfo(url: string): Promise<
 }
 
 /** Downloads a single format into a temp file and returns its path + size. */
+
+/** Every path that hands back a file goes through here, so the media check
+ *  cannot be skipped by one extractor and applied by another. */
+function finish(
+  dir: string,
+  file: string,
+): { ok: true; file: string; size: number; dir: string } | { ok: false; code: string; detail: string } {
+  const size = statSync(file).size;
+  const problem = mediaProblem(file, size);
+  if (problem) {
+    rmSync(dir, { recursive: true, force: true });
+    return { ok: false, code: "INVALID_MEDIA", detail: problem };
+  }
+  return { ok: true, file, size, dir };
+}
+
 export async function downloadToTemp(
   url: string,
   selector: string,
@@ -386,13 +402,7 @@ export async function downloadToTemp(
     rmSync(dir, { recursive: true, force: true });
     return { ok: false, code: "SERVER_ERROR", detail: "no output file" };
   }
-  const size = statSync(file).size;
-  const problem = mediaProblem(file, size);
-  if (problem) {
-    rmSync(dir, { recursive: true, force: true });
-    return { ok: false, code: "INVALID_MEDIA", detail: problem };
-  }
-  return { ok: true, file, size, dir };
+  return finish(dir, file);
 }
 
 /** Streams a Vimeo progressive rendition (or its HLS playlist through yt-dlp) to a temp file. */
@@ -430,13 +440,7 @@ async function downloadVimeo(
       rmSync(dir, { recursive: true, force: true });
       return { ok: false, code: "SERVER_ERROR", detail: "no output file" };
     }
-    const size = statSync(file).size;
-    const problem = mediaProblem(file, size);
-    if (problem) {
-      rmSync(dir, { recursive: true, force: true });
-      return { ok: false, code: "INVALID_MEDIA", detail: problem };
-    }
-    return { ok: true, file, size, dir };
+    return finish(dir, file);
   }
 
   const height = Number(selector.replace("vimeo-", ""));
@@ -461,7 +465,9 @@ async function downloadVimeo(
     rmSync(dir, { recursive: true, force: true });
     return { ok: false, code: "TIMEOUT", detail: "cdn did not finish sending" };
   }
-  return { ok: true, file, size: statSync(file).size, dir };
+  // The progressive rendition is a plain CDN download, so it needs the same
+  // check as everything else: a truncated or replaced body is not a video.
+  return finish(dir, file);
 }
 
 function firstLine(s: string): string {
