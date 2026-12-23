@@ -65,10 +65,10 @@ export function Downloader({ dict, locale }: { dict: Dict; locale: Locale }) {
   // button goes back to its normal state instead of staying on preparing.
   useEffect(() => {
     const clear = () => setDownloading(null);
-    window.addEventListener(focus, clear);
+    window.addEventListener("focus", clear);
     document.addEventListener("visibilitychange", clear);
     return () => {
-      window.removeEventListener(focus, clear);
+      window.removeEventListener("focus", clear);
       document.removeEventListener("visibilitychange", clear);
       if (resetTimer.current) window.clearTimeout(resetTimer.current);
     };
