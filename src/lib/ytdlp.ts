@@ -52,11 +52,6 @@ const BASE_ARGS = [
 
 export type RunResult = { code: number | null; stdout: string; stderr: string; timedOut: boolean };
 
-/**
- * Per-host extractor arguments. Dailymotion only answers a browser TLS
- * fingerprint, so its extractor needs impersonation; the standalone yt-dlp
- * build bundles curl_cffi for it.
- */
 /** Dailymotion randomises request headers per call, so one extraction can come
  *  back with the full ladder and the next with only the bottom rung, or with
  *  nothing. Those hosts get several attempts and the fullest answer wins. */
@@ -256,7 +251,7 @@ export async function extractInfo(url: string): Promise<
   let failure: { ok: false; code: string; detail: string } | null = null;
 
   for (let attempt = 0; attempt < attempts; attempt++) {
-    const res = await runYtdlp(["-J", ...BASE_ARGS, ...hostArgs(url), "--", url], 75_000);
+    const res = await runYtdlp(["-J", ...BASE_ARGS, "--", url], 75_000);
     if (res.stderr === "EXTRACTOR_MISSING") return { ok: false, code: "EXTRACTOR_MISSING", detail: "" };
     if (res.timedOut) {
       failure = { ok: false, code: "TIMEOUT", detail: "extractor timed out" };
@@ -374,7 +369,6 @@ export async function downloadToTemp(
     "-f",
     selector,
     ...BASE_ARGS,
-    ...hostArgs(url),
     "--no-mtime",
     "-o",
     path.join(dir, "media.%(ext)s"),

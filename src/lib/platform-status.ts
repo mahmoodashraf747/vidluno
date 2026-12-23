@@ -51,10 +51,10 @@ export const PLATFORM_STATUS: Record<string, { state: PlatformState; note: Platf
     },
   },
   dailymotion: {
-    state: "limited",
+    state: "unavailable",
     note: {
-      en: "Works, but Dailymotion sometimes answers with only the lower qualities",
-      ar: "شغّالة، بس ديلي موشن أحيانًا بترجّع الجودات الأقل بس",
+      en: "Temporarily unavailable: Dailymotion does not allow automated access without its written approval, so we do not fetch from it",
+      ar: "غير متاحة مؤقتًا: ديلي موشن مش بتسمح بالوصول الآلي من غير موافقة مكتوبة، فإحنا مش بنجيب منها",
     },
   },
   reddit: {
