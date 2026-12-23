@@ -1,7 +1,24 @@
 import crypto from "node:crypto";
 
-const secret = () =>
-  process.env.DOWNLOAD_TOKEN_SECRET || process.env.NEXTAUTH_SECRET || "vidluno-dev-secret-change-me";
+/**
+ * No fallback. A download token signed with a public default would let anyone
+ * mint a link to any URL this server can reach, so a missing secret is a hard
+ * error at the moment a token is used instead of a silent weak signature.
+ */
+const PLACEHOLDERS = new Set(["change-me", "vidluno-dev-secret-change-me"]);
+
+export function tokenSecretConfigured(): boolean {
+  const value = process.env.DOWNLOAD_TOKEN_SECRET;
+  return Boolean(value && !PLACEHOLDERS.has(value) && value.length >= 16);
+}
+
+const secret = () => {
+  const value = process.env.DOWNLOAD_TOKEN_SECRET;
+  if (!value || PLACEHOLDERS.has(value) || value.length < 16) {
+    throw new Error("DOWNLOAD_TOKEN_SECRET is missing or too short; refusing to sign download tokens");
+  }
+  return value;
+};
 
 export type DownloadPayload = {
   u: string; // source url
