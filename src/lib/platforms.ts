@@ -1,6 +1,7 @@
 import type { IconKey } from "./icon-paths";
+import { platformStatus, type PlatformNote, type PlatformState } from "./platform-status";
 
-export type PlatformStatus = "live" | "testing";
+export type PlatformStatus = PlatformState;
 
 export type Platform = {
   id: string;
@@ -11,16 +12,16 @@ export type Platform = {
   color: string;
   icon: IconKey;
   status: PlatformStatus;
+  note: PlatformNote;
 };
 
-export const PLATFORMS: Platform[] = [
+const BASE_PLATFORMS: Omit<Platform, "status" | "note">[] = [
   {
     id: "tiktok",
     name: "TikTok",
     hosts: /(^|\.)(tiktok\.com|vm\.tiktok\.com|vt\.tiktok\.com)$/i,
     color: "#25F4EE",
     icon: "tiktok",
-    status: "live",
   },
   {
     id: "instagram",
@@ -29,7 +30,6 @@ export const PLATFORMS: Platform[] = [
     requires: /\/(reel|reels|p|tv)\//i,
     color: "#E1306C",
     icon: "instagram",
-    status: "live",
   },
   {
     id: "facebook",
@@ -37,7 +37,6 @@ export const PLATFORMS: Platform[] = [
     hosts: /(^|\.)(facebook\.com|fb\.watch|fb\.com|m\.facebook\.com)$/i,
     color: "#1877F2",
     icon: "facebook",
-    status: "testing",
   },
   {
     id: "youtube",
@@ -45,7 +44,6 @@ export const PLATFORMS: Platform[] = [
     hosts: /(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com|m\.youtube\.com)$/i,
     color: "#FF0033",
     icon: "youtube",
-    status: "live",
   },
   {
     id: "x",
@@ -54,7 +52,6 @@ export const PLATFORMS: Platform[] = [
     requires: /\/status(es)?\/\d+/i,
     color: "#E7E9EA",
     icon: "x",
-    status: "live",
   },
   {
     id: "pinterest",
@@ -63,7 +60,6 @@ export const PLATFORMS: Platform[] = [
     requires: /\/pin\//i,
     color: "#E60023",
     icon: "pinterest",
-    status: "live",
   },
   {
     id: "vimeo",
@@ -71,7 +67,6 @@ export const PLATFORMS: Platform[] = [
     hosts: /(^|\.)(vimeo\.com|player\.vimeo\.com)$/i,
     color: "#1AB7EA",
     icon: "vimeo",
-    status: "live",
   },
   {
     id: "dailymotion",
@@ -79,7 +74,6 @@ export const PLATFORMS: Platform[] = [
     hosts: /(^|\.)(dailymotion\.com|dai\.ly)$/i,
     color: "#00AAFF",
     icon: "dailymotion",
-    status: "live",
   },
   {
     id: "reddit",
@@ -87,9 +81,14 @@ export const PLATFORMS: Platform[] = [
     hosts: /(^|\.)(reddit\.com|redd\.it|v\.redd\.it)$/i,
     color: "#FF4500",
     icon: "reddit",
-    status: "testing",
   },
 ];
+
+/** Status and note always come from platform-status.ts, never from this file. */
+export const PLATFORMS: Platform[] = BASE_PLATFORMS.map((p) => {
+  const { state, note } = platformStatus(p.id);
+  return { ...p, status: state, note };
+});
 
 export function platformById(id: string): Platform | undefined {
   return PLATFORMS.find((p) => p.id === id);

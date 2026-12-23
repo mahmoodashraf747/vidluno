@@ -11,11 +11,11 @@ const en = {
     home: {
       title: "VIDLUNO — Download Videos Easily and Quickly",
       description:
-        "Paste a link from TikTok, Instagram, YouTube, X, Facebook, Pinterest, Vimeo, Dailymotion or Reddit and download the public video in original quality. No account, no app.",
+        "Paste a link from TikTok, Instagram, YouTube, X, Facebook, Pinterest, Vimeo or Dailymotion and download the public video in original quality. No account, no app.",
     },
     platforms: {
       title: "Supported platforms — VIDLUNO",
-      description: "The nine platforms VIDLUNO reads, what works on each one, and the rules we follow.",
+      description: "The platforms VIDLUNO reads, what works on each one today, and the rules we follow.",
     },
     about: { title: "About VIDLUNO", description: "Who builds VIDLUNO and the principles it runs on." },
     contact: { title: "Contact VIDLUNO", description: "Report a broken link, ask a question, or send feedback." },
@@ -33,10 +33,10 @@ const en = {
     cta: "Download",
   },
   hero: {
-    eyebrow: "Nine platforms · One input",
+    eyebrow: "Eight platforms · One input",
     titleLead: "Download Videos",
     titleAccent: "Easily and Quickly",
-    sub: "Paste a link from TikTok, Instagram, YouTube, X, Facebook, Pinterest, Vimeo, Dailymotion or Reddit. VIDLUNO finds the public video and hands you the file — no account, no app, no clutter.",
+    sub: "Paste a link from TikTok, Instagram, YouTube, X, Facebook, Pinterest, Vimeo or Dailymotion. VIDLUNO finds the public video and hands you the file — no account, no app, no clutter.",
     placeholder: "Paste a video link…",
     button: "Download",
     buttonBusy: "Reading the link…",
@@ -52,7 +52,7 @@ const en = {
     qualityBest: "Best",
     errors: {
       INVALID_URL: "That does not look like a link. Paste the full video URL.",
-      UNSUPPORTED_PLATFORM: "That site is not one of the nine we support yet.",
+      UNSUPPORTED_PLATFORM: "That site is not one of the platforms we support.",
       PRIVATE_OR_LOGIN: "This video needs a logged-in session. VIDLUNO only reads public videos.",
       GEO_BLOCKED: "The platform blocks this video in our region.",
       PROTECTED: "This video is DRM protected, so it cannot be downloaded.",
@@ -68,7 +68,7 @@ const en = {
   },
   platforms: {
     eyebrow: "Supported platforms",
-    title: "Nine platforms, one input",
+    title: "Eight platforms, one input",
     sub: "Every card below is a platform VIDLUNO reads today. The badge shows the state of its integration on this deployment.",
     live: "Working",
     testing: "Testing",
@@ -80,8 +80,8 @@ const en = {
     sub: "No accounts, no queues of ads, no fake buttons. Paste a link and get the file.",
     items: [
       {
-        title: "Nine platforms, one box",
-        body: "TikTok, Instagram, Facebook, YouTube, X, Pinterest, Vimeo, Dailymotion and Reddit all go through the same field.",
+        title: "Eight platforms, one box",
+        body: "TikTok, Instagram, Facebook, YouTube, X, Pinterest, Vimeo and Dailymotion all go through the same field.",
       },
       {
         title: "No account, ever",
@@ -123,7 +123,7 @@ const en = {
     },
     {
       q: "Which platforms are supported?",
-      a: "TikTok, Instagram, Facebook, YouTube, X, Pinterest, Vimeo, Dailymotion and Reddit. The platforms page shows the live state of each integration.",
+      a: "TikTok, Instagram, Facebook, YouTube, X, Pinterest, Vimeo and Dailymotion. Reddit needs an account for its video API, so it is not supported. The platforms page shows the live state of each integration.",
     },
     {
       q: "Do I need to install anything?",
@@ -188,7 +188,7 @@ const en = {
       blocks: [
         {
           h: "What it does",
-          p: "You paste a public video link from one of nine platforms. VIDLUNO identifies the platform, reads the video's public metadata, lists the qualities the source publishes, and streams the file you choose straight to your device.",
+          p: "You paste a public video link from one of the supported platforms. VIDLUNO identifies the platform, reads the video's public metadata, lists the qualities the source publishes, and streams the file you choose straight to your device.",
         },
         {
           h: "What it refuses",
@@ -320,11 +320,11 @@ const ar: typeof en = {
     home: {
       title: "VIDLUNO — حمّل الفيديوهات بسهولة وسرعة",
       description:
-        "الصق رابط من تيك توك أو إنستجرام أو يوتيوب أو X أو فيسبوك أو بينترست أو فيميو أو ديلي موشن أو ريديت، ونزّل الفيديو العام بجودته الأصلية. بدون حساب وبدون تطبيق.",
+        "الصق رابط من تيك توك أو إنستجرام أو يوتيوب أو X أو فيسبوك أو بينترست أو فيميو أو ديلي موشن، ونزّل الفيديو العام بجودته الأصلية. بدون حساب وبدون تطبيق.",
     },
     platforms: {
       title: "المنصات المدعومة — VIDLUNO",
-      description: "المنصات التسع التي يقرأها VIDLUNO، وما يعمل على كل واحدة، والضوابط التي نلتزم بها.",
+      description: "المنصات التي يقرأها VIDLUNO، وما يعمل على كل واحدة اليوم، والضوابط التي نلتزم بها.",
     },
     about: { title: "عن VIDLUNO", description: "من يبني VIDLUNO وعلى أي مبادئ يعمل." },
     contact: { title: "تواصل مع VIDLUNO", description: "بلّغ عن رابط لا يعمل، أو اسأل، أو ابعت ملاحظة." },
@@ -342,10 +342,10 @@ const ar: typeof en = {
     cta: "تحميل",
   },
   hero: {
-    eyebrow: "تسع منصات · خانة واحدة",
+    eyebrow: "٨ منصات · خانة واحدة",
     titleLead: "حمّل الفيديوهات",
     titleAccent: "بسهولة وسرعة",
-    sub: "الصق رابط من تيك توك أو إنستجرام أو يوتيوب أو X أو فيسبوك أو بينترست أو فيميو أو ديلي موشن أو ريديت. VIDLUNO يجيب الفيديو العام ويسلّمك الملف — بدون حساب، بدون تطبيق، وبدون زحمة.",
+    sub: "الصق رابط من تيك توك أو إنستجرام أو يوتيوب أو X أو فيسبوك أو بينترست أو فيميو أو ديلي موشن. VIDLUNO يجيب الفيديو العام ويسلّمك الملف — بدون حساب، بدون تطبيق، وبدون زحمة.",
     placeholder: "الصق رابط الفيديو…",
     button: "تحميل",
     buttonBusy: "بيقرأ الرابط…",
@@ -361,7 +361,7 @@ const ar: typeof en = {
     qualityBest: "الأعلى",
     errors: {
       INVALID_URL: "ده مش رابط. الصق رابط الفيديو كامل.",
-      UNSUPPORTED_PLATFORM: "الموقع ده مش واحد من التسعة اللي بندعمهم.",
+      UNSUPPORTED_PLATFORM: "الموقع ده مش واحد من المنصات اللي بندعمها.",
       PRIVATE_OR_LOGIN: "الفيديو ده محتاج تسجيل دخول. VIDLUNO بيقرأ الفيديوهات العامة فقط.",
       GEO_BLOCKED: "المنصة حاجبة الفيديو ده في منطقتنا.",
       PROTECTED: "الفيديو ده محمي بـ DRM، فمينفعش يتنزّل.",
@@ -377,7 +377,7 @@ const ar: typeof en = {
   },
   platforms: {
     eyebrow: "المنصات المدعومة",
-    title: "تسع منصات بخانة واحدة",
+    title: "٨ منصات بخانة واحدة",
     sub: "كل كارت هنا منصة VIDLUNO بيقراها فعلاً. العلامة بتوضح حالة التكامل على النسخة المنشورة.",
     live: "شغّال",
     testing: "تحت التجربة",
@@ -389,8 +389,8 @@ const ar: typeof en = {
     sub: "بدون حسابات، بدون طوابير إعلانات، وبدون أزرار وهمية. الصق الرابط وخد الملف.",
     items: [
       {
-        title: "تسع منصات في خانة واحدة",
-        body: "تيك توك، إنستجرام، فيسبوك، يوتيوب، X، بينترست، فيميو، ديلي موشن وريديت — كلهم من نفس الخانة.",
+        title: "٨ منصات في خانة واحدة",
+        body: "تيك توك، إنستجرام، فيسبوك، يوتيوب، X، بينترست، فيميو وديلي موشن — كلهم من نفس الخانة.",
       },
       { title: "بدون حساب", body: "لا تسجيل، لا دخول، ولا صفحة سجل. افتح، الصق، نزّل، واقفل." },
       {
@@ -426,7 +426,7 @@ const ar: typeof en = {
     { q: "هل VIDLUNO مجاني؟", a: "أيوه. مفيش حساب ولا اشتراك ولا دفع على التحميل نفسه." },
     {
       q: "إيه المنصات المدعومة؟",
-      a: "تيك توك، إنستجرام، فيسبوك، يوتيوب، X، بينترست، فيميو، ديلي موشن وريديت. صفحة المنصات بتوضح حالة كل واحد.",
+      a: "تيك توك، إنستجرام، فيسبوك، يوتيوب، X، بينترست، فيميو وديلي موشن. ريديت بتطلب حساب عشان فيديوهاتها، فمش مدعومة. صفحة المنصات بتوضح حالة كل واحد.",
     },
     { q: "محتاج أثبّت حاجة؟", a: "لأ. كل حاجة في المتصفح، ونفس الباك اند بيتجهّز لتطبيقات أندرويد وiOS." },
     {
@@ -479,7 +479,7 @@ const ar: typeof en = {
       blocks: [
         {
           h: "بيعمل إيه",
-          p: "بتلصق رابط فيديو عام من واحدة من تسع منصات. VIDLUNO بيتعرّف على المنصة، بيقرأ بيانات الفيديو العامة، بيعرض الجودات المنشورة، وبيبعث الملف اللي تختاره على جهازك.",
+          p: "بتلصق رابط فيديو عام من واحدة من المنصات المدعومة. VIDLUNO بيتعرّف على المنصة، بيقرأ بيانات الفيديو العامة، بيعرض الجودات المنشورة، وبيبعث الملف اللي تختاره على جهازك.",
         },
         {
           h: "بيرفض إيه",

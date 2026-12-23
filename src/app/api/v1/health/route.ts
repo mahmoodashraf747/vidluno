@@ -12,7 +12,7 @@ export async function GET() {
     version: "1.0.0",
     extractor: Boolean(ytdlpPath()),
     merge: Boolean(ffmpegPath()),
-    platforms: PLATFORMS.map((p) => ({ id: p.id, status: p.status })),
+    platforms: PLATFORMS.map((p) => ({ id: p.id, status: p.status, note: p.note.en })),
     time: new Date().toISOString(),
   });
 }
