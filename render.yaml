@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: vidluno
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci && mkdir -p bin && curl -fsSL -o bin/yt-dlp https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux && chmod +x bin/yt-dlp && (curl -fsSL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C /tmp && cp /tmp/ffmpeg-*-amd64-static/ffmpeg bin/ffmpeg && chmod +x bin/ffmpeg || true) && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: DOWNLOAD_TOKEN_SECRET
+        generateValue: true
+      - key: MAX_DOWNLOAD_MB
+        value: "200"

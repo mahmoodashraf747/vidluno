@@ -16,17 +16,7 @@ export function PlatformGrid({ dict, locale, detailed = false }: { dict: Dict; l
           <span className="platform-icon" aria-hidden="true">
             <PlatformIcon name={p.icon} />
           </span>
-          <span>
-            <span className="platform-name" style={{ display: "block" }}>
-              {p.name}
-            </span>
-            <span className="platform-note">
-              {detailed ? (p.status === "live" ? dict.platforms.live : dict.platforms.testing) : "video"}
-            </span>
-          </span>
-          <span className={`status ${p.status}`}>
-            {p.status === "live" ? dict.platforms.live : dict.platforms.testing}
-          </span>
+          <span className="platform-name">{p.name}</span>
         </Link>
       ))}
     </div>

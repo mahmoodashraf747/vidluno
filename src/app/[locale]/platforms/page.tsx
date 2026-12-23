@@ -55,7 +55,6 @@ export default async function PlatformsPage({ params }: { params: Promise<{ loca
                 <thead>
                   <tr style={{ textAlign: "start", color: "var(--muted-2)", fontSize: 12.5, textTransform: "uppercase", letterSpacing: "0.08em" }}>
                     <th style={{ textAlign: "start", padding: "10px 12px" }}>{dict.pages.platforms.tablePlatform}</th>
-                    <th style={{ textAlign: "start", padding: "10px 12px" }}>{dict.pages.platforms.tableState}</th>
                     <th style={{ textAlign: "start", padding: "10px 12px" }}>{dict.pages.platforms.tableNote}</th>
                   </tr>
                 </thead>
@@ -63,15 +62,8 @@ export default async function PlatformsPage({ params }: { params: Promise<{ loca
                   {PLATFORMS.map((p) => (
                     <tr key={p.id} style={{ borderTop: "1px solid var(--border-soft)" }}>
                       <td style={{ padding: "12px", fontWeight: 600 }}>{p.name}</td>
-                      <td style={{ padding: "12px" }}>
-                        <span className={`status ${p.status}`} style={{ margin: 0 }}>
-                          {p.status === "live" ? dict.platforms.live : dict.platforms.testing}
-                        </span>
-                      </td>
                       <td style={{ padding: "12px", color: "var(--muted)" }}>
-                        {p.status === "live"
-                          ? lang === "ar" ? "فيديو من رابط عام" : "Public video from a link"
-                          : lang === "ar" ? "قيد التحقق على هذه النسخة" : "Being verified on this deployment"}
+                        {lang === "ar" ? "فيديو من رابط عام" : "Public video from a link"}
                       </td>
                     </tr>
                   ))}
