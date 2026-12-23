@@ -26,10 +26,10 @@ export const PLATFORM_STATUS: Record<string, { state: PlatformState; note: Platf
     note: { en: "Public videos, SD and HD", ar: "فيديوهات عامة، SD وHD" },
   },
   youtube: {
-    state: "unavailable",
+    state: "testing",
     note: {
-      en: "Temporarily unavailable: YouTube is asking this server to prove it is not a bot, so public videos fail here",
-      ar: "غير متاحة مؤقتًا: يوتيوب بيطلب من السيرفر إثبات إنه مش بوت، فالفيديوهات العامة بتفشل هنا",
+      en: "Being tested from this server: YouTube is currently asking for a sign-in on most public videos",
+      ar: "تحت الاختبار من السيرفر: يوتيوب حاليًا بيطلب تسجيل دخول على أغلب الفيديوهات العامة",
     },
   },
   x: {
