@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { createWriteStream, existsSync, mkdirSync, rmSync, statSync } from "node:fs";
+import { closeSync, createWriteStream, existsSync, mkdirSync, openSync, readSync, rmSync, statSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { Readable } from "node:stream";
@@ -60,6 +60,31 @@ export function unavailablePlatform(url: string): string | null {
   const platform = detectPlatform(url);
   if (!platform) return null;
   return platformAvailable(platform.id) ? null : platform.id;
+}
+
+
+/** A file only counts as media when it is big enough to hold one and starts
+ *  with a container header we can play. A truncated download, a saved error
+ *  page or a stub left behind by a failed merge must never reach the user. */
+const MIN_MEDIA_BYTES = 1024;
+
+export function mediaProblem(file: string, size: number): string | null {
+  if (size < MIN_MEDIA_BYTES) return `file is ${size} bytes`;
+  const head = Buffer.alloc(16);
+  try {
+    const fd = openSync(file, "r");
+    readSync(fd, head, 0, 16, 0);
+    closeSync(fd);
+  } catch {
+    return "file could not be read";
+  }
+  const hex = head.toString("hex");
+  const isMp4 = head.subarray(4, 8).toString("latin1") === "ftyp";
+  const isMatroska = hex.startsWith("1a45dfa3");
+  const isAac = head[0] === 0xff && (head[1] & 0xf6) === 0xf0;
+  const isId3 = head.subarray(0, 3).toString("latin1") === "ID3";
+  if (isMp4 || isMatroska || isAac || isId3) return null;
+  return `unexpected header ${hex.slice(0, 8)}`;
 }
 
 export function runYtdlp(args: string[], timeoutMs = 60_000): Promise<RunResult> {
@@ -361,7 +386,13 @@ export async function downloadToTemp(
     rmSync(dir, { recursive: true, force: true });
     return { ok: false, code: "SERVER_ERROR", detail: "no output file" };
   }
-  return { ok: true, file, size: statSync(file).size, dir };
+  const size = statSync(file).size;
+  const problem = mediaProblem(file, size);
+  if (problem) {
+    rmSync(dir, { recursive: true, force: true });
+    return { ok: false, code: "INVALID_MEDIA", detail: problem };
+  }
+  return { ok: true, file, size, dir };
 }
 
 /** Streams a Vimeo progressive rendition (or its HLS playlist through yt-dlp) to a temp file. */
@@ -399,7 +430,13 @@ async function downloadVimeo(
       rmSync(dir, { recursive: true, force: true });
       return { ok: false, code: "SERVER_ERROR", detail: "no output file" };
     }
-    return { ok: true, file, size: statSync(file).size, dir };
+    const size = statSync(file).size;
+    const problem = mediaProblem(file, size);
+    if (problem) {
+      rmSync(dir, { recursive: true, force: true });
+      return { ok: false, code: "INVALID_MEDIA", detail: problem };
+    }
+    return { ok: true, file, size, dir };
   }
 
   const height = Number(selector.replace("vimeo-", ""));
