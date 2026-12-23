@@ -1,9 +1,10 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk, Cairo } from "next/font/google";
 import "../globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { getDict, isLocale, locales, defaultLocale } from "@/lib/i18n";
+import { getDict, isLocale, locales } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -17,20 +18,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const dict = getDict(locale);
-  const lang = isLocale(locale) ? locale : defaultLocale;
   return {
     metadataBase: new URL(site.url),
     title: { default: dict.meta.home.title, template: `%s — ${site.name}` },
     description: dict.meta.home.description,
     applicationName: site.name,
     openGraph: {
-      title: dict.meta.home.title,
-      description: dict.meta.home.description,
       siteName: site.name,
-      locale: lang === "ar" ? "ar_EG" : "en_US",
       type: "website",
     },
-    twitter: { card: "summary_large_image", title: dict.meta.home.title, description: dict.meta.home.description },
     icons: { icon: "/favicon.svg", apple: "/favicon.svg" },
   };
 }
@@ -45,7 +41,10 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const lang = isLocale(locale) ? locale : defaultLocale;
+  // An unknown locale is not a page: without this, /anything.png renders the
+  // homepage with a 200 and a sharing crawler gets HTML where it expected an image.
+  if (!isLocale(locale)) notFound();
+  const lang = locale;
   const dict = getDict(lang);
 
   return (

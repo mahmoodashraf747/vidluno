@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getDict, isLocale, defaultLocale } from "@/lib/i18n";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, socialFor } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -10,6 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: dict.meta.terms.title,
     description: dict.meta.terms.description,
     alternates: alternatesFor(lang, "/terms"),
+    ...socialFor(lang, "/terms", dict.meta.terms.title, dict.meta.terms.description),
   };
 }
 
