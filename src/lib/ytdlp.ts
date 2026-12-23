@@ -78,13 +78,6 @@ export function mediaProblem(file: string, size: number): string | null {
   } catch {
     return "file could not be read";
   }
-  return mediaProblemHead(head, size);
-}
-
-/** The same header test for bytes that never reached a file, so a streamed
- *  download is checked exactly like a saved one. */
-export function mediaProblemHead(head: Buffer, size: number): string | null {
-  if (size < MIN_MEDIA_BYTES) return `file is ${size} bytes`;
   const hex = head.toString("hex");
   const isMp4 = head.subarray(4, 8).toString("latin1") === "ftyp";
   const isMatroska = hex.startsWith("1a45dfa3");

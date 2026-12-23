@@ -11,7 +11,6 @@ import { detectPlatform } from "@/lib/platforms";
 import { platformAvailable, platformRefusal } from "@/lib/platform-status";
 import { errorResponse } from "@/lib/http-errors";
 import { acquireSlot, releaseSlot } from "@/lib/concurrency";
-import { startStream } from "@/lib/stream-download";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -45,24 +44,6 @@ export async function GET(req: Request) {
   if (!(await acquireSlot())) {
     return errorResponse(req, "BUSY", 429);
   }
-  // Fast path: start sending as soon as the media begins, so the download
-  // does not wait for the whole file. Only the first 2 KB are checked before
-  // the first byte leaves, which is the trade the user approved.
-  if (!payload.s.startsWith("vimeo-")) {
-    const started = await startStream(payload.u, payload.s, req.signal, maxMb * 1024 * 1024);
-    if (started.ok) {
-      const name = payload.f.replace(/["\\]/g, "");
-      return new NextResponse(started.stream, {
-        headers: {
-          "Content-Type": "video/mp4",
-          "Content-Disposition": `attachment; filename="${name}"`,
-          "Cache-Control": "no-store",
-        },
-      });
-    }
-    // Nothing was sent yet, so the slower path below still gets its turn.
-  }
-
   let out: Awaited<ReturnType<typeof downloadToTemp>>;
   try {
     out = await downloadToTemp(payload.u, payload.s, 300_000, req.signal);
