@@ -5,11 +5,17 @@ import { Reveal } from "@/components/Reveal";
 import { CheckIcon } from "@/components/Icons";
 import { PLATFORMS } from "@/lib/platforms";
 import { getDict, isLocale, defaultLocale } from "@/lib/i18n";
+import { alternatesFor } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const dict = getDict(locale);
-  return { title: dict.meta.platforms.title, description: dict.meta.platforms.description };
+  const lang = isLocale(locale) ? locale : defaultLocale;
+  return {
+    title: dict.meta.platforms.title,
+    description: dict.meta.platforms.description,
+    alternates: alternatesFor(lang, "/platforms"),
+  };
 }
 
 export default async function PlatformsPage({ params }: { params: Promise<{ locale: string }> }) {

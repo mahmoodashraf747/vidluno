@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
 import { getDict, isLocale, defaultLocale } from "@/lib/i18n";
+import { alternatesFor } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const dict = getDict(locale);
-  return { title: dict.meta.about.title, description: dict.meta.about.description };
+  const lang = isLocale(locale) ? locale : defaultLocale;
+  return {
+    title: dict.meta.about.title,
+    description: dict.meta.about.description,
+    alternates: alternatesFor(lang, "/about"),
+  };
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {

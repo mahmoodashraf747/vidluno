@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import { FaqList } from "@/components/FaqList";
 import { getDict, isLocale, defaultLocale } from "@/lib/i18n";
+import { alternatesFor } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const dict = getDict(locale);
-  return { title: dict.meta.faq.title, description: dict.meta.faq.description };
+  const lang = isLocale(locale) ? locale : defaultLocale;
+  return {
+    title: dict.meta.faq.title,
+    description: dict.meta.faq.description,
+    alternates: alternatesFor(lang, "/faq"),
+  };
 }
 
 export default async function FaqPage({ params }: { params: Promise<{ locale: string }> }) {

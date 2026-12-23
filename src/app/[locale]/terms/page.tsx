@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import { getDict, isLocale, defaultLocale } from "@/lib/i18n";
+import { alternatesFor } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const dict = getDict(locale);
-  return { title: dict.meta.terms.title, description: dict.meta.terms.description };
+  const lang = isLocale(locale) ? locale : defaultLocale;
+  return {
+    title: dict.meta.terms.title,
+    description: dict.meta.terms.description,
+    alternates: alternatesFor(lang, "/terms"),
+  };
 }
 
 export default async function TermsPage({ params }: { params: Promise<{ locale: string }> }) {

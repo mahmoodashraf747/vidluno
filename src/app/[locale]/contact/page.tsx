@@ -2,11 +2,17 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { site } from "@/lib/site";
 import { getDict, isLocale, defaultLocale } from "@/lib/i18n";
+import { alternatesFor } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const dict = getDict(locale);
-  return { title: dict.meta.contact.title, description: dict.meta.contact.description };
+  const lang = isLocale(locale) ? locale : defaultLocale;
+  return {
+    title: dict.meta.contact.title,
+    description: dict.meta.contact.description,
+    alternates: alternatesFor(lang, "/contact"),
+  };
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {

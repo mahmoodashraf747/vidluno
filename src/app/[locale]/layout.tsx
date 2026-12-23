@@ -23,10 +23,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: dict.meta.home.title, template: `%s — ${site.name}` },
     description: dict.meta.home.description,
     applicationName: site.name,
-    alternates: {
-      canonical: `/${lang}`,
-      languages: { ar: "/ar", en: "/en", "x-default": "/ar" },
-    },
     openGraph: {
       title: dict.meta.home.title,
       description: dict.meta.home.description,
