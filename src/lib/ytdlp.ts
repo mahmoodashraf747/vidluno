@@ -76,13 +76,6 @@ function unstableHost(url: string): boolean {
   }
 }
 
-function hostArgs(url: string): string[] {
-  try {
-    const host = new URL(url).hostname.replace(/^www\./, "");
-    if (/(^|\.)(dailymotion\.com|dai\.ly)$/i.test(host)) return ["--impersonate", "chrome"];
-  } catch {}
-  return [];
-}
 
 export function runYtdlp(args: string[], timeoutMs = 60_000): Promise<RunResult> {
   const bin = ytdlpPath();
