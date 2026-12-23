@@ -1,0 +1,38 @@
+name: keep-alive
+
+# Render's free web instance spins down after 15 minutes without traffic,
+# so the first visitor waits through a cold start. Two offset schedules keep
+# the service warm: if one run is delayed or dropped, the other still lands
+# inside the 15-minute window. No secrets, no paid plan, no extra account.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+    - cron: "4,14,24,34,44,54 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keep-alive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Wake the free Render instance
+        run: |
+          set -u
+          url="https://vidluno.onrender.com/ar"
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 120 "$url" || true)
+            echo "attempt $attempt: ${code:-no response}"
+            case "${code:-000}" in
+              2*|3*) exit 0 ;;
+            esac
+            sleep 20
+          done
+          echo "keep-alive failed: the instance did not answer" >&2
+          exit 1
