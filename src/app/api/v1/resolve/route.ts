@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { detectPlatform } from "@/lib/platforms";
+import { platformAvailable, platformRefusal } from "@/lib/platform-status";
 import { extractInfo, ffmpegPath, ytdlpPath } from "@/lib/ytdlp";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { safeFileName, signDownloadToken } from "@/lib/tokens";
@@ -40,6 +41,11 @@ export async function POST(req: Request) {
   const platform = detectPlatform(url.toString());
   if (!platform) {
     return NextResponse.json({ ok: false, code: "UNSUPPORTED_PLATFORM" }, { status: 422 });
+  }
+  // Availability is decided here, before the extractor is looked up or run:
+  // a platform the site calls unavailable never gets a format list or a URL.
+  if (!platformAvailable(platform.id)) {
+    return NextResponse.json({ ok: false, ...platformRefusal(platform.id, platform.name) }, { status: 422 });
   }
   if (!ytdlpPath()) {
     return NextResponse.json({ ok: false, code: "EXTRACTOR_MISSING" }, { status: 503 });

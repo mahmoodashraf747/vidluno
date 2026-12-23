@@ -4,6 +4,8 @@ import os from "node:os";
 import path from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
+import { detectPlatform } from "./platforms";
+import { platformAvailable } from "./platform-status";
 import { fetchVimeoInfo, vimeoIds } from "./vimeo";
 
 const CANDIDATES = [
@@ -67,6 +69,14 @@ function unstableHost(url: string): boolean {
   }
 }
 
+
+/** The platform id when this URL belongs to a platform the site marks
+ *  unavailable, so nothing downstream reaches an extractor for it. */
+export function unavailablePlatform(url: string): string | null {
+  const platform = detectPlatform(url);
+  if (!platform) return null;
+  return platformAvailable(platform.id) ? null : platform.id;
+}
 
 export function runYtdlp(args: string[], timeoutMs = 60_000): Promise<RunResult> {
   const bin = ytdlpPath();
@@ -240,6 +250,9 @@ async function extractVimeo(
 export async function extractInfo(url: string): Promise<
   { ok: true; media: MediaInfo; formats: FormatOption[] } | { ok: false; code: string; detail: string }
 > {
+  // The routes refuse first; this keeps any future caller honest too.
+  const blocked = unavailablePlatform(url);
+  if (blocked) return { ok: false, code: "PLATFORM_UNAVAILABLE", detail: blocked };
   if (vimeoIds(url)) return extractVimeo(url);
   const attempts = unstableHost(url) ? 3 : 1;
   let info: any = null;
@@ -355,6 +368,8 @@ export async function downloadToTemp(
   selector: string,
   timeoutMs = 300_000,
 ): Promise<{ ok: true; file: string; size: number; dir: string } | { ok: false; code: string; detail: string }> {
+  const blocked = unavailablePlatform(url);
+  if (blocked) return { ok: false, code: "PLATFORM_UNAVAILABLE", detail: blocked };
   if (selector.startsWith("vimeo-") && vimeoIds(url)) return downloadVimeo(url, selector, timeoutMs);
   const bin = ytdlpPath();
   if (!bin) return { ok: false, code: "EXTRACTOR_MISSING", detail: "" };

@@ -8,6 +8,7 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { ALLOWED_SELECTOR, verifyDownloadToken } from "@/lib/tokens";
 import { downloadToTemp } from "@/lib/ytdlp";
 import { detectPlatform } from "@/lib/platforms";
+import { platformAvailable, platformRefusal } from "@/lib/platform-status";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -25,8 +26,14 @@ export async function GET(req: Request) {
   if (!payload) {
     return NextResponse.json({ ok: false, code: "BAD_TOKEN" }, { status: 400 });
   }
-  if (!detectPlatform(payload.u) || !ALLOWED_SELECTOR.test(payload.s)) {
+  const platform = detectPlatform(payload.u);
+  if (!platform || !ALLOWED_SELECTOR.test(payload.s)) {
     return NextResponse.json({ ok: false, code: "UNSUPPORTED_PLATFORM" }, { status: 422 });
+  }
+  // A token minted while a platform was offered must not survive the platform
+  // being turned off, so the same rule is applied again here.
+  if (!platformAvailable(platform.id)) {
+    return NextResponse.json({ ok: false, ...platformRefusal(platform.id, platform.name) }, { status: 422 });
   }
 
   const maxMb = Number(process.env.MAX_DOWNLOAD_MB || 300);

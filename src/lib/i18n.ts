@@ -53,6 +53,7 @@ const en = {
     errors: {
       INVALID_URL: "That does not look like a link. Paste the full video URL.",
       UNSUPPORTED_PLATFORM: "That site is not one of the platforms we support.",
+      PLATFORM_UNAVAILABLE: "That platform is currently unavailable on VIDLUNO.",
       PRIVATE_OR_LOGIN: "This video needs a logged-in session. VIDLUNO only reads public videos.",
       GEO_BLOCKED: "The platform blocks this video in our region.",
       PROTECTED: "This video is DRM protected, so it cannot be downloaded.",
@@ -362,6 +363,7 @@ const ar: typeof en = {
     errors: {
       INVALID_URL: "ده مش رابط. الصق رابط الفيديو كامل.",
       UNSUPPORTED_PLATFORM: "الموقع ده مش واحد من المنصات اللي بندعمها.",
+      PLATFORM_UNAVAILABLE: "المنصة دي غير متاحة حاليًا على VIDLUNO.",
       PRIVATE_OR_LOGIN: "الفيديو ده محتاج تسجيل دخول. VIDLUNO بيقرأ الفيديوهات العامة فقط.",
       GEO_BLOCKED: "المنصة حاجبة الفيديو ده في منطقتنا.",
       PROTECTED: "الفيديو ده محمي بـ DRM، فمينفعش يتنزّل.",

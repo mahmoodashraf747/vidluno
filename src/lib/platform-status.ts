@@ -66,6 +66,19 @@ export const PLATFORM_STATUS: Record<string, { state: PlatformState; note: Platf
   },
 };
 
+/** The rule the API enforces. Only "unavailable" is refused; a platform that
+ *  is limited, testing or working is still allowed to reach its extractor. */
+export function platformAvailable(id: string): boolean {
+  return platformStatus(id).state !== "unavailable";
+}
+
+/** The body /api/v1/resolve and /api/v1/download return when a platform is
+ *  refused, built from the same status record the pages render. */
+export function platformRefusal(id: string, name: string) {
+  const { state, note } = platformStatus(id);
+  return { code: "PLATFORM_UNAVAILABLE" as const, state, platform: { id, name }, note };
+}
+
 export function platformStatus(id: string) {
   return PLATFORM_STATUS[id] ?? { state: "testing" as PlatformState, note: { en: "", ar: "" } };
 }

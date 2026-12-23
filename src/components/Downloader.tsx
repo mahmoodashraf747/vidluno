@@ -12,7 +12,14 @@ type ResolveOk = {
   formats: Format[];
   notices: string[];
 };
-type ResolveErr = { ok: false; code: string; retryAfter?: number };
+type ResolveErr = {
+  ok: false;
+  code: string;
+  retryAfter?: number;
+  /** Present when the platform is switched off: the same note the cards show. */
+  note?: { en: string; ar: string };
+  platform?: { id: string; name: string };
+};
 
 const fmtSize = (bytes: number | null) => {
   if (!bytes) return "";
@@ -56,7 +63,8 @@ export function Downloader({ dict, locale }: { dict: Dict; locale: Locale }) {
       if (data.ok) {
         setResult(data);
       } else {
-        setError(message(data.code));
+        // An unavailable platform gets its own note, not a generic failure.
+        setError(data.note?.[locale] || message(data.code));
       }
     } catch {
       setError(message("NETWORK"));
