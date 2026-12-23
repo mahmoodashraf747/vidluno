@@ -11,11 +11,11 @@ const en = {
     home: {
       title: "VIDLUNO — Download Videos Easily and Quickly",
       description:
-        "Paste a link from TikTok, Instagram, YouTube, X, Facebook, Pinterest, Vimeo or Dailymotion and download the public video in original quality. No account, no app.",
+        "Paste a link from TikTok, Facebook or Pinterest and download the public video in original quality. No account, no app.",
     },
     platforms: {
-      title: "Supported platforms — VIDLUNO",
-      description: "The platforms VIDLUNO reads, what works on each one today, and the rules we follow.",
+      title: "Platform status — VIDLUNO",
+      description: "The platforms VIDLUNO knows, what works on each one today, and the rules we follow.",
     },
     about: { title: "About VIDLUNO", description: "Who builds VIDLUNO and the principles it runs on." },
     contact: { title: "Contact VIDLUNO", description: "Report a broken link, ask a question, or send feedback." },
@@ -33,10 +33,10 @@ const en = {
     cta: "Download",
   },
   hero: {
-    eyebrow: "Every platform we read · One input",
+    eyebrow: "Every platform · One input",
     titleLead: "Download Videos",
     titleAccent: "Easily and Quickly",
-    sub: "Paste a link from TikTok, Instagram, YouTube, X, Facebook, Pinterest, Vimeo or Dailymotion. VIDLUNO finds the public video and hands you the file — no account, no app, no clutter.",
+    sub: "Paste a link from TikTok, Facebook or Pinterest. VIDLUNO finds the public video and hands you the file — no account, no app, no clutter.",
     placeholder: "Paste a video link…",
     button: "Download",
     buttonBusy: "Reading the link…",
@@ -68,9 +68,9 @@ const en = {
     },
   },
   platforms: {
-    eyebrow: "Supported platforms",
-    title: "Every platform we read, one input",
-    sub: "Every card below is a platform VIDLUNO reads today. The badge shows the state of its integration on this deployment.",
+    eyebrow: "Platforms",
+    title: "Every platform, one input",
+    sub: "Every card below is a platform VIDLUNO knows. The badge shows the state of its integration on this deployment.",
     live: "Working",
     testing: "Testing",
     cta: "See what works on each",
@@ -81,8 +81,8 @@ const en = {
     sub: "No accounts, no queues of ads, no fake buttons. Paste a link and get the file.",
     items: [
       {
-        title: "Every platform we read, one box",
-        body: "TikTok, Instagram, Facebook, YouTube, X, Pinterest, Vimeo and Dailymotion all go through the same field.",
+        title: "One box for every platform",
+        body: "TikTok, Facebook and Pinterest work today. X is still being tested and Vimeo covers public videos only. Every link goes through the same field.",
       },
       {
         title: "No account, ever",
@@ -124,7 +124,7 @@ const en = {
     },
     {
       q: "Which platforms are supported?",
-      a: "TikTok, Instagram, Facebook, YouTube, X, Pinterest, Vimeo and Dailymotion. Reddit needs an account for its video API, so it is not supported. The platforms page shows the live state of each integration.",
+      a: "TikTok, Facebook and Pinterest work today. X is still being tested, and Vimeo is limited to public videos that are not DRM-protected or password-protected. Instagram, YouTube and Dailymotion are not available right now, and Reddit needs an account for its video API, so it is not supported. The platforms page shows the live state of each integration.",
     },
     {
       q: "Do I need to install anything?",
@@ -171,7 +171,7 @@ const en = {
   pages: {
     platforms: {
       title: "What works, platform by platform",
-      sub: "Every platform below is read by the same engine. The badge tells you the state of that integration on this deployment.",
+      sub: "Every card below is a platform VIDLUNO knows. The badge tells you the state of that integration on this deployment.",
       rulesTitle: "The rules we hold to",
       rules: [
         "Public videos only. No logins, no cookies from an account, no private posts.",
@@ -321,11 +321,11 @@ const ar: typeof en = {
     home: {
       title: "VIDLUNO — حمّل الفيديوهات بسهولة وسرعة",
       description:
-        "الصق رابط من تيك توك أو إنستجرام أو يوتيوب أو X أو فيسبوك أو بينترست أو فيميو أو ديلي موشن، ونزّل الفيديو العام بجودته الأصلية. بدون حساب وبدون تطبيق.",
+        "الصق رابط من تيك توك أو فيسبوك أو بينترست، ونزّل الفيديو العام بجودته الأصلية. بدون حساب وبدون تطبيق.",
     },
     platforms: {
-      title: "المنصات المدعومة — VIDLUNO",
-      description: "المنصات التي يقرأها VIDLUNO، وما يعمل على كل واحدة اليوم، والضوابط التي نلتزم بها.",
+      title: "حالة المنصات — VIDLUNO",
+      description: "المنصات التي يعرفها VIDLUNO، وما يعمل على كل واحدة اليوم، والضوابط التي نلتزم بها.",
     },
     about: { title: "عن VIDLUNO", description: "من يبني VIDLUNO وعلى أي مبادئ يعمل." },
     contact: { title: "تواصل مع VIDLUNO", description: "بلّغ عن رابط لا يعمل، أو اسأل، أو ابعت ملاحظة." },
@@ -343,10 +343,10 @@ const ar: typeof en = {
     cta: "تحميل",
   },
   hero: {
-    eyebrow: "كل منصة بنقراها · خانة واحدة",
+    eyebrow: "كل المنصات · خانة واحدة",
     titleLead: "حمّل الفيديوهات",
     titleAccent: "بسهولة وسرعة",
-    sub: "الصق رابط من تيك توك أو إنستجرام أو يوتيوب أو X أو فيسبوك أو بينترست أو فيميو أو ديلي موشن. VIDLUNO يجيب الفيديو العام ويسلّمك الملف — بدون حساب، بدون تطبيق، وبدون زحمة.",
+    sub: "الصق رابط من تيك توك أو فيسبوك أو بينترست. VIDLUNO يجيب الفيديو العام ويسلّمك الملف — بدون حساب، بدون تطبيق، وبدون زحمة.",
     placeholder: "الصق رابط الفيديو…",
     button: "تحميل",
     buttonBusy: "بيقرأ الرابط…",
@@ -378,9 +378,9 @@ const ar: typeof en = {
     },
   },
   platforms: {
-    eyebrow: "المنصات المدعومة",
-    title: "كل منصة بنقراها بخانة واحدة",
-    sub: "كل كارت هنا منصة VIDLUNO بيقراها فعلاً. العلامة بتوضح حالة التكامل على النسخة المنشورة.",
+    eyebrow: "المنصات",
+    title: "كل المنصات بخانة واحدة",
+    sub: "كل كارت هنا منصة VIDLUNO عارفها. العلامة بتوضح حالة التكامل على النسخة المنشورة.",
     live: "شغّال",
     testing: "تحت التجربة",
     cta: "شوف اللي بيعمل إيه في كل منصة",
@@ -391,8 +391,8 @@ const ar: typeof en = {
     sub: "بدون حسابات، بدون طوابير إعلانات، وبدون أزرار وهمية. الصق الرابط وخد الملف.",
     items: [
       {
-        title: "كل منصة بنقراها في خانة واحدة",
-        body: "تيك توك، إنستجرام، فيسبوك، يوتيوب، X، بينترست، فيميو وديلي موشن — كلهم من نفس الخانة.",
+        title: "كل المنصات في خانة واحدة",
+        body: "تيك توك وفيسبوك وبينترست شغالين دلوقتي. X لسه تحت التجربة، وفيميو للفيديوهات العامة بس. وكل رابط من نفس الخانة.",
       },
       { title: "بدون حساب", body: "لا تسجيل، لا دخول، ولا صفحة سجل. افتح، الصق، نزّل، واقفل." },
       {
@@ -428,7 +428,7 @@ const ar: typeof en = {
     { q: "هل VIDLUNO مجاني؟", a: "أيوه. مفيش حساب ولا اشتراك ولا دفع على التحميل نفسه." },
     {
       q: "إيه المنصات المدعومة؟",
-      a: "تيك توك، إنستجرام، فيسبوك، يوتيوب، X، بينترست، فيميو وديلي موشن. ريديت بتطلب حساب عشان فيديوهاتها، فمش مدعومة. صفحة المنصات بتوضح حالة كل واحد.",
+      a: "تيك توك وفيسبوك وبينترست شغالين دلوقتي. X لسه تحت التجربة، وفيميو محدودة بالفيديوهات العامة اللي من غير DRM أو كلمة سر. إنستجرام ويوتيوب وديلي موشن مش متاحين حاليًا، وريديت بتطلب حساب عشان فيديوهاتها فمش مدعومة. صفحة المنصات بتوضح حالة كل واحد.",
     },
     { q: "محتاج أثبّت حاجة؟", a: "لأ. كل حاجة في المتصفح، ونفس الباك اند بيتجهّز لتطبيقات أندرويد وiOS." },
     {
@@ -463,7 +463,7 @@ const ar: typeof en = {
   pages: {
     platforms: {
       title: "اللي شغّال، منصة منصة",
-      sub: "كل المنصات دي بيقراها نفس المحرك. العلامة بتقول حالة التكامل على النسخة المنشورة.",
+      sub: "كل كارت هنا منصة VIDLUNO عارفها. العلامة بتقول حالة التكامل على النسخة المنشورة.",
       rulesTitle: "الضوابط اللي بنلتزم بيها",
       rules: [
         "فيديوهات عامة فقط. بدون تسجيل دخول، بدون كوكيز حساب، وبدون بوستات خاصة.",
