@@ -71,6 +71,9 @@ export async function POST(req: Request) {
         s: f.selector,
         f: safeFileName(result.media.title, f.quality),
         e: now + TOKEN_TTL,
+        d: f.directUrl || undefined,
+        h: f.directHeaders || undefined,
+        z: f.sizeBytes || undefined,
       }),
     )}`,
   }));

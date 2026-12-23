@@ -3,12 +3,12 @@ import { extractInfo } from "@/lib/ytdlp";
 /**
  * Resolving the same link twice in a row is common (a page reload, a second
  * look at the qualities), and every resolve costs a full extractor run.
- * Only successful results are kept, for ten minutes, and only the metadata:
+ * Only successful results are kept, for an hour, and only the metadata:
  * no media bytes are stored here and nothing is shared between two different
  * links. A failed resolve is never cached, so a platform that refused once is
  * asked again next time.
  */
-const TTL_MS = 10 * 60_000;
+const TTL_MS = 60 * 60_000;
 const MAX_ENTRIES = 100;
 
 type Value = Awaited<ReturnType<typeof extractInfo>>;

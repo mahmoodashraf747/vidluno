@@ -6,7 +6,7 @@ import { Readable } from "node:stream";
 import { NextResponse } from "next/server";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { ALLOWED_SELECTOR, verifyDownloadToken } from "@/lib/tokens";
-import { downloadToTemp } from "@/lib/ytdlp";
+import { downloadToTemp, fetchDirectToTemp } from "@/lib/ytdlp";
 import { detectPlatform } from "@/lib/platforms";
 import { platformAvailable, platformRefusal } from "@/lib/platform-status";
 import { errorResponse } from "@/lib/http-errors";
@@ -44,14 +44,26 @@ export async function GET(req: Request) {
   if (!(await acquireSlot())) {
     return errorResponse(req, "BUSY", 429);
   }
-  let out: Awaited<ReturnType<typeof downloadToTemp>>;
+  // The extractor already handed us the platform's own file URL, so the common
+  // case needs no second extraction. A refusal, a short read or a size that
+  // does not match falls through to a fresh extraction below.
+  let out: Awaited<ReturnType<typeof downloadToTemp>> | null = null;
+  if (payload.d) {
+    const direct = await fetchDirectToTemp(
+      payload.d,
+      { ...(payload.h || {}), ...(payload.h && payload.h["User-Agent"] ? {} : { "User-Agent": "Mozilla/5.0" }) },
+      maxMb * 1024 * 1024,
+      payload.z ?? null,
+    );
+    if (direct.ok) out = direct;
+  }
   try {
-    out = await downloadToTemp(payload.u, payload.s, 300_000, req.signal);
+    if (!out) out = await downloadToTemp(payload.u, payload.s, 300_000, req.signal);
   } catch (err) {
     releaseSlot();
     throw err;
   }
-  if (!out.ok) {
+  if (!out || !out.ok) {
     releaseSlot();
     if (out.code === "ABORTED") return new Response(null, { status: 499 });
     const status = out.code === "TIMEOUT" ? 504 : out.code === "EXTRACTOR_MISSING" ? 503 : 422;
