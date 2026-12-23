@@ -6,7 +6,7 @@ import type { Dict, Locale } from "@/lib/i18n";
 const STATE_LABEL: Record<string, { en: string; ar: string }> = {
   working: { en: "Working", ar: "شغّالة" },
   limited: { en: "Limited", ar: "محدودة" },
-  unavailable: { en: "Unavailable", ar: "غير متاحة" },
+  unavailable: { en: "Currently Unavailable", ar: "غير متاحة حاليًا" },
   testing: { en: "Testing", ar: "تحت الاختبار" },
 };
 

@@ -27,8 +27,11 @@ export const PLATFORM_STATUS: Record<string, { state: PlatformState; note: Platf
     note: { en: "Public videos", ar: "فيديوهات عامة" },
   },
   x: {
-    state: "working",
-    note: { en: "Posts that carry a video", ar: "بوستات فيها فيديو" },
+    state: "testing",
+    note: {
+      en: "Being verified with public video posts before we call it working",
+      ar: "تحت التحقق بروابط فيديو عامة قبل ما نقول إنها شغالة",
+    },
   },
   pinterest: {
     state: "working",
@@ -61,7 +64,7 @@ export function platformStatus(id: string) {
   return PLATFORM_STATUS[id] ?? { state: "testing" as PlatformState, note: { en: "", ar: "" } };
 }
 
-/** Platforms a visitor can actually use today. */
-export function workingPlatformCount(): number {
-  return Object.values(PLATFORM_STATUS).filter((p) => p.state === "working" || p.state === "limited").length;
+/** Platforms VIDLUNO still offers. Only "unavailable" is out. */
+export function offeredPlatformCount(): number {
+  return Object.values(PLATFORM_STATUS).filter((p) => p.state !== "unavailable").length;
 }
