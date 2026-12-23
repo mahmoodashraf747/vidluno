@@ -12,6 +12,9 @@ const PUBLIC_ASSETS = new Set([
   "/og/og-en.png",
   "/robots.txt",
   "/sitemap.xml",
+  // Site-verification files are served exactly as written; anything else that
+  // looks like a file is still a 404 rather than the homepage.
+  "/f1d897eda0fe646c4bd5.txt",
 ]);
 
 export function middleware(req: NextRequest) {
