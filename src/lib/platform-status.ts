@@ -15,10 +15,10 @@ export const PLATFORM_STATUS: Record<string, { state: PlatformState; note: Platf
     note: { en: "Public videos, every quality the post publishes", ar: "فيديوهات عامة، بكل الجودات اللي البوست بينشرها" },
   },
   instagram: {
-    state: "testing",
+    state: "working",
     note: {
-      en: "Being tested from this server: public reels only, and a post that needs a login is refused",
-      ar: "تحت الاختبار من السيرفر: الريلز العامة بس، وأي منشور محتاج تسجيل دخول بيترفض",
+      en: "Public reels and posts, every quality the post publishes; a post that needs a login is refused",
+      ar: "الريلز والمنشورات العامة، بكل الجودات اللي المنشور بينزلها؛ وأي منشور محتاج تسجيل دخول بيترفض",
     },
   },
   facebook: {
