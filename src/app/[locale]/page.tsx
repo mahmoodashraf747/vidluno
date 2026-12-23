@@ -7,7 +7,7 @@ import { FaqList } from "@/components/FaqList";
 import { Reveal } from "@/components/Reveal";
 import { BoltIcon, ShieldIcon, LayersIcon, GlobeIcon, PhoneIcon, SparkIcon, ArrowIcon } from "@/components/Icons";
 import { getDict, isLocale, defaultLocale } from "@/lib/i18n";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, socialFor } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: dict.meta.home.title,
     description: dict.meta.home.description,
     alternates: alternatesFor(lang, ""),
+    ...socialFor(lang, "", dict.meta.home.title, dict.meta.home.description),
   };
 }
 

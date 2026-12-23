@@ -3,17 +3,33 @@ import { defaultLocale, locales } from "@/lib/i18n";
 
 const PUBLIC_FILE = /\.(?:png|jpg|jpeg|svg|ico|webp|txt|xml|json|webmanifest|woff2?)$/i;
 
+/** Files that really exist under public/. Anything else that looks like a file
+ *  is a 404, never the homepage: a sharing crawler that asks for a missing image
+ *  must not receive HTML with a 200. */
+const PUBLIC_ASSETS = new Set([
+  "/favicon.svg",
+  "/og/og-ar.png",
+  "/og/og-en.png",
+  "/robots.txt",
+  "/sitemap.xml",
+]);
+
 export function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
 
   if (
     pathname.startsWith("/api") ||
-    pathname.startsWith("/_next") ||
-    pathname === "/robots.txt" ||
-    pathname === "/sitemap.xml" ||
-    PUBLIC_FILE.test(pathname)
+    pathname.startsWith("/_next")
   ) {
     return NextResponse.next();
+  }
+
+  if (PUBLIC_FILE.test(pathname)) {
+    if (PUBLIC_ASSETS.has(pathname)) return NextResponse.next();
+    return new NextResponse("Not found", {
+      status: 404,
+      headers: { "content-type": "text/plain; charset=utf-8" },
+    });
   }
 
   const hasLocale = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
@@ -28,5 +44,8 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next|.*\\..*).*)"],
+  // Everything except Next's own assets and the API. File-like paths are matched
+  // too, so a missing image gets a real 404 instead of the homepage; PUBLIC_ASSETS
+  // above decides which files are really ours.
+  matcher: ["/((?!api|_next).*)"],
 };
