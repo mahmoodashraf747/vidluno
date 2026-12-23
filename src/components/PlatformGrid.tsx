@@ -20,7 +20,7 @@ const STATE_COLOR: Record<string, string> = {
 export function PlatformGrid({ dict, locale, detailed = false }: { dict: Dict; locale: Locale; detailed?: boolean }) {
   return (
     <div className="platform-grid">
-      {PLATFORMS.map((p) => {
+      {PLATFORMS.filter((p) => p.status !== "unavailable").map((p) => {
         const label = STATE_LABEL[p.status] ?? STATE_LABEL.testing;
         const note = locale === "ar" ? p.note?.ar : p.note?.en;
         return (

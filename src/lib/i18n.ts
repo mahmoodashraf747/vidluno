@@ -11,7 +11,7 @@ const en = {
     home: {
       title: "VIDLUNO — Download Videos Easily and Quickly",
       description:
-        "Paste a link from TikTok, Facebook or Pinterest and download the public video in original quality. No account, no app.",
+        "Paste a link from TikTok, Facebook, X, Instagram or Pinterest and download the public video in original quality. No account, no app.",
     },
     platforms: {
       title: "Platform status — VIDLUNO",
@@ -36,7 +36,7 @@ const en = {
     eyebrow: "Every platform · One input",
     titleLead: "Download Videos",
     titleAccent: "Easily and Quickly",
-    sub: "Paste a link from TikTok, Facebook or Pinterest. VIDLUNO finds the public video and hands you the file — no account, no app, no clutter.",
+    sub: "Paste a link from TikTok, Facebook, X, Instagram or Pinterest. VIDLUNO finds the public video and hands you the file — no account, no app, no clutter.",
     placeholder: "Paste a video link…",
     button: "Download",
     buttonBusy: "Reading the link…",
@@ -53,8 +53,8 @@ const en = {
     qualityBest: "Best",
     errors: {
       INVALID_URL: "That does not look like a link. Paste the full video URL.",
-      UNSUPPORTED_PLATFORM: "That site is not one of the platforms we support.",
-      PLATFORM_UNAVAILABLE: "That platform is currently unavailable on VIDLUNO.",
+      UNSUPPORTED_PLATFORM: "That site is not supported. Supported: TikTok, Facebook, X, Instagram and Pinterest.",
+      PLATFORM_UNAVAILABLE: "That platform is not supported on VIDLUNO right now. Supported: TikTok, Facebook, X, Instagram and Pinterest.",
       PRIVATE_OR_LOGIN: "This video needs a logged-in session. VIDLUNO only reads public videos.",
       GEO_BLOCKED: "The platform blocks this video in our region.",
       PROTECTED: "This video is DRM protected, so it cannot be downloaded.",
@@ -85,7 +85,7 @@ const en = {
     items: [
       {
         title: "One box for every platform",
-        body: "TikTok, Facebook and Pinterest work today. X is still being tested and Vimeo covers public videos only. Every link goes through the same field.",
+        body: "TikTok, Facebook, X, Instagram and Pinterest work today. Every link goes through the same field.",
       },
       {
         title: "No account, ever",
@@ -127,7 +127,7 @@ const en = {
     },
     {
       q: "Which platforms are supported?",
-      a: "TikTok, Facebook and Pinterest work today. X is still being tested, and Vimeo is limited to public videos that are not DRM-protected or password-protected. Instagram, YouTube and Dailymotion are not available right now, and Reddit needs an account for its video API, so it is not supported. The platforms page shows the live state of each integration.",
+      a: "TikTok, Facebook, X, Instagram and Pinterest work today. A link from any other site is refused with a clear message instead of waiting. The platforms page shows the live state of each integration.",
     },
     {
       q: "Do I need to install anything?",
@@ -324,7 +324,7 @@ const ar: typeof en = {
     home: {
       title: "VIDLUNO — حمّل الفيديوهات بسهولة وسرعة",
       description:
-        "الصق رابط من تيك توك أو فيسبوك أو بينترست، ونزّل الفيديو العام بجودته الأصلية. بدون حساب وبدون تطبيق.",
+        "الصق رابط من تيك توك أو فيسبوك أو X أو إنستجرام أو بينترست، ونزّل الفيديو العام بجودته الأصلية. بدون حساب وبدون تطبيق.",
     },
     platforms: {
       title: "حالة المنصات — VIDLUNO",
@@ -349,7 +349,7 @@ const ar: typeof en = {
     eyebrow: "كل المنصات · خانة واحدة",
     titleLead: "حمّل الفيديوهات",
     titleAccent: "بسهولة وسرعة",
-    sub: "الصق رابط من تيك توك أو فيسبوك أو بينترست. VIDLUNO يجيب الفيديو العام ويسلّمك الملف — بدون حساب، بدون تطبيق، وبدون زحمة.",
+    sub: "الصق رابط من تيك توك أو فيسبوك أو X أو إنستجرام أو بينترست. VIDLUNO يجيب الفيديو العام ويسلّمك الملف — بدون حساب، بدون تطبيق، وبدون زحمة.",
     placeholder: "الصق رابط الفيديو…",
     button: "تحميل",
     buttonBusy: "بيقرأ الرابط…",
@@ -366,8 +366,8 @@ const ar: typeof en = {
     qualityBest: "الأعلى",
     errors: {
       INVALID_URL: "ده مش رابط. الصق رابط الفيديو كامل.",
-      UNSUPPORTED_PLATFORM: "الموقع ده مش واحد من المنصات اللي بندعمها.",
-      PLATFORM_UNAVAILABLE: "المنصة دي غير متاحة حاليًا على VIDLUNO.",
+      UNSUPPORTED_PLATFORM: "الموقع ده مش مدعوم. المدعوم: تيك توك، فيسبوك، X، إنستجرام، وبينترست.",
+      PLATFORM_UNAVAILABLE: "المنصة دي مش مدعومة على VIDLUNO دلوقتي. المنصات المدعومة: تيك توك، فيسبوك، X، إنستجرام، وبينترست.",
       PRIVATE_OR_LOGIN: "الفيديو ده محتاج تسجيل دخول. VIDLUNO بيقرأ الفيديوهات العامة فقط.",
       GEO_BLOCKED: "المنصة حاجبة الفيديو ده في منطقتنا.",
       PROTECTED: "الفيديو ده محمي بـ DRM، فمينفعش يتنزّل.",
@@ -398,7 +398,7 @@ const ar: typeof en = {
     items: [
       {
         title: "كل المنصات في خانة واحدة",
-        body: "تيك توك وفيسبوك وبينترست شغالين دلوقتي. X لسه تحت التجربة، وفيميو للفيديوهات العامة بس. وكل رابط من نفس الخانة.",
+        body: "تيك توك وفيسبوك وX وإنستجرام وبينترست شغالين دلوقتي. وكل رابط من نفس الخانة.",
       },
       { title: "بدون حساب", body: "لا تسجيل، لا دخول، ولا صفحة سجل. افتح، الصق، نزّل، واقفل." },
       {
@@ -434,7 +434,7 @@ const ar: typeof en = {
     { q: "هل VIDLUNO مجاني؟", a: "أيوه. مفيش حساب ولا اشتراك ولا دفع على التحميل نفسه." },
     {
       q: "إيه المنصات المدعومة؟",
-      a: "تيك توك وفيسبوك وبينترست شغالين دلوقتي. X لسه تحت التجربة، وفيميو محدودة بالفيديوهات العامة اللي من غير DRM أو كلمة سر. إنستجرام ويوتيوب وديلي موشن مش متاحين حاليًا، وريديت بتطلب حساب عشان فيديوهاتها فمش مدعومة. صفحة المنصات بتوضح حالة كل واحد.",
+      a: "تيك توك وفيسبوك وX وإنستجرام وبينترست شغالين دلوقتي. أي رابط من موقع تاني بيترفض برسالة واضحة بدل ما يستنى. صفحة المنصات بتوضح حالة كل واحد.",
     },
     { q: "محتاج أثبّت حاجة؟", a: "لأ. كل حاجة في المتصفح، ونفس الباك اند بيتجهّز لتطبيقات أندرويد وiOS." },
     {

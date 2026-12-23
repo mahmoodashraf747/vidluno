@@ -44,10 +44,10 @@ export const PLATFORM_STATUS: Record<string, { state: PlatformState; note: Platf
     note: { en: "Video pins", ar: "بينز فيها فيديو" },
   },
   vimeo: {
-    state: "limited",
+    state: "unavailable",
     note: {
-      en: "Public videos without DRM or a password. Protected videos are refused.",
-      ar: "الفيديوهات العامة اللي من غير DRM أو كلمة سر. المحمي بيترفض.",
+      en: "Not supported right now",
+      ar: "مش مدعومة دلوقتي",
     },
   },
   dailymotion: {
