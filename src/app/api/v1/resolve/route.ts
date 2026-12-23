@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { detectPlatform } from "@/lib/platforms";
 import { platformAvailable, platformRefusal } from "@/lib/platform-status";
-import { extractInfo, ffmpegPath, ytdlpPath } from "@/lib/ytdlp";
+import { ffmpegPath, ytdlpPath } from "@/lib/ytdlp";
+import { extractInfoCached } from "@/lib/extract-cache";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { safeFileName, signDownloadToken } from "@/lib/tokens";
 
@@ -51,7 +52,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, code: "EXTRACTOR_MISSING" }, { status: 503 });
   }
 
-  const result = await extractInfo(url.toString());
+  const result = await extractInfoCached(url.toString());
   if (!result.ok) {
     const status = result.code === "TIMEOUT" ? 504 : result.code === "EXTRACTOR_MISSING" ? 503 : 422;
     return NextResponse.json({ ok: false, code: result.code }, { status });
