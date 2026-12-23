@@ -15,7 +15,7 @@ export function Footer({ dict, locale }: { dict: Dict; locale: Locale }) {
             <Logo locale={locale} />
             <p>{dict.footer.about}</p>
             <div style={{ display: "flex", gap: 10, marginTop: 18, flexWrap: "wrap" }}>
-              {PLATFORMS.map((p) => (
+              {PLATFORMS.filter((p) => p.status !== "unavailable").map((p) => (
                 <span key={p.id} style={{ color: "var(--muted-2)", display: "inline-flex" }} title={p.name}>
                   <PlatformIcon name={p.icon} size={16} />
                 </span>

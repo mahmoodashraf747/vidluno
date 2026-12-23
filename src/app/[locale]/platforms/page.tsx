@@ -66,7 +66,7 @@ export default async function PlatformsPage({ params }: { params: Promise<{ loca
                   </tr>
                 </thead>
                 <tbody>
-                  {PLATFORMS.map((p) => (
+                  {PLATFORMS.filter((p) => p.status !== "unavailable").map((p) => (
                     <tr key={p.id} style={{ borderTop: "1px solid var(--border-soft)" }}>
                       <td style={{ padding: "12px", fontWeight: 600 }}>{p.name}</td>
                       <td style={{ padding: "12px", color: "var(--muted)" }}>
