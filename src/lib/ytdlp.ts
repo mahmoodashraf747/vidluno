@@ -57,6 +57,18 @@ export type RunResult = { code: number | null; stdout: string; stderr: string; t
  * fingerprint, so its extractor needs impersonation; the standalone yt-dlp
  * build bundles curl_cffi for it.
  */
+/** Dailymotion randomises request headers per call, so one extraction can come
+ *  back with the full ladder and the next with only the bottom rung, or with
+ *  nothing. Those hosts get several attempts and the fullest answer wins. */
+function unstableHost(url: string): boolean {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    return /(^|\.)(dailymotion\.com|dai\.ly)$/i.test(host);
+  } catch {
+    return false;
+  }
+}
+
 function hostArgs(url: string): string[] {
   try {
     const host = new URL(url).hostname.replace(/^www\./, "");
@@ -120,12 +132,69 @@ type RawFormat = {
   format_id?: string;
   ext?: string;
   height?: number | null;
+  width?: number | null;
+  format_note?: string | null;
+  video_ext?: string | null;
+  audio_ext?: string | null;
   vcodec?: string;
   acodec?: string;
   filesize?: number | null;
   filesize_approx?: number | null;
   tbr?: number | null;
 };
+
+/** A stream carries video if it says so, or if it is a video container without
+ *  codec details, which is how Facebook reports its "sd" and "hd" formats. */
+function isVideoFormat(f: RawFormat): boolean {
+  const vcodec = String(f.vcodec ?? "").toLowerCase();
+  if (vcodec && vcodec !== "none") return true;
+  const videoExt = String(f.video_ext ?? "").toLowerCase();
+  return Boolean(videoExt && videoExt !== "none" && vcodec !== "none");
+}
+
+/** The label people expect: the short side, so a 1080x1920 reel is 1080p.
+ *  Falls back to the extractor's own naming when it publishes no dimensions. */
+function qualityOf(f: RawFormat): { label: string; q: number } {
+  const w = Number(f.width) || 0;
+  const h = Number(f.height) || 0;
+  if (w && h) {
+    const q = Math.min(w, h);
+    return { label: `${q}p`, q };
+  }
+  const id = String(f.format_id || "");
+  const match = id.match(/(\d{3,4})p/i);
+  if (match) return { label: `${match[1]}p`, q: Number(match[1]) };
+  if (/^hd$/i.test(id)) return { label: "HD", q: 720 };
+  if (/^sd$/i.test(id)) return { label: "SD", q: 480 };
+  const note = String(f.format_note || "").trim();
+  return { label: note || "Auto", q: 0 };
+}
+
+/** h264 first because it plays everywhere, then the larger file, then clean over watermarked. */
+function betterFormat(a: RawFormat, b: RawFormat): boolean {
+  const score = (f: RawFormat) => {
+    const codec = String(f.vcodec ?? "").toLowerCase();
+    const compat = codec.startsWith("h264") || codec.startsWith("avc1") ? 2 : codec.startsWith("h265") || codec.startsWith("hev1") ? 1 : 0;
+    const clean = /watermark/i.test(String(f.format_note || "")) ? 0 : 1;
+    const size = Number(f.filesize || f.filesize_approx || 0);
+    return clean * 1_000_000_000 + compat * 100_000_000 + size;
+  };
+  return score(a) > score(b);
+}
+
+/** Best audio-only stream, preferring m4a so the merge needs no re-encode. */
+function pickAudio(formats: RawFormat[]): RawFormat | null {
+  const audioOnly = formats.filter((f) => {
+    const vcodec = String(f.vcodec ?? "").toLowerCase();
+    const acodec = String(f.acodec ?? "").toLowerCase();
+    return (!vcodec || vcodec === "none") && acodec && acodec !== "none";
+  });
+  if (!audioOnly.length) return null;
+  return audioOnly.sort((a, b) => {
+    const m4a = (f: RawFormat) => (String(f.ext).toLowerCase() === "m4a" ? 1 : 0);
+    return m4a(b) - m4a(a) || Number(b.tbr || 0) - Number(a.tbr || 0);
+  })[0];
+}
 
 /** Vimeo: read the public player config instead of yt-dlp, which now wants a session. */
 async function extractVimeo(
@@ -181,73 +250,87 @@ export async function extractInfo(url: string): Promise<
   { ok: true; media: MediaInfo; formats: FormatOption[] } | { ok: false; code: string; detail: string }
 > {
   if (vimeoIds(url)) return extractVimeo(url);
-  const res = await runYtdlp(["-J", ...BASE_ARGS, ...hostArgs(url), "--", url], 75_000);
-  if (res.stderr === "EXTRACTOR_MISSING") return { ok: false, code: "EXTRACTOR_MISSING", detail: "" };
-  if (res.timedOut) return { ok: false, code: "TIMEOUT", detail: "extractor timed out" };
-  if (res.code !== 0 || !res.stdout.trim()) {
-    return { ok: false, code: classify(res.stderr), detail: firstLine(res.stderr) };
-  }
-  let info: any;
-  try {
-    info = JSON.parse(res.stdout);
-  } catch {
-    return { ok: false, code: "SERVER_ERROR", detail: "unreadable extractor output" };
-  }
-  if (info._type === "playlist" && Array.isArray(info.entries) && info.entries.length) {
-    info = info.entries[0];
-  }
-  const formats: RawFormat[] = Array.isArray(info.formats) ? info.formats : [];
-  const hasVideo = formats.some((f) => f.vcodec && f.vcodec !== "none");
-  if (!hasVideo) return { ok: false, code: "NO_FORMATS", detail: "no video stream published" };
+  const attempts = unstableHost(url) ? 3 : 1;
+  let info: any = null;
+  let bestCount = -1;
+  let failure: { code: string; detail: string } | null = null;
 
-  const heights = Array.from(
-    new Set(formats.filter((f) => f.vcodec && f.vcodec !== "none" && f.height).map((f) => Number(f.height))),
-  ).sort((a, b) => b - a);
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    const res = await runYtdlp(["-J", ...BASE_ARGS, ...hostArgs(url), "--", url], 75_000);
+    if (res.stderr === "EXTRACTOR_MISSING") return { ok: false, code: "EXTRACTOR_MISSING", detail: "" };
+    if (res.timedOut) {
+      failure = { code: "TIMEOUT", detail: "extractor timed out" };
+      continue;
+    }
+    if (res.code !== 0 || !res.stdout.trim()) {
+      failure = { code: classify(res.stderr), detail: firstLine(res.stderr) };
+      continue;
+    }
+    let parsed: any;
+    try {
+      parsed = JSON.parse(res.stdout);
+    } catch {
+      failure = { code: "SERVER_ERROR", detail: "unreadable extractor output" };
+      continue;
+    }
+    if (parsed?._type === "playlist" && Array.isArray(parsed.entries) && parsed.entries.length) {
+      parsed = parsed.entries[0];
+    }
+    const count = Array.isArray(parsed?.formats) ? parsed.formats.filter(isVideoFormat).length : 0;
+    if (count > bestCount) {
+      bestCount = count;
+      info = parsed;
+    }
+    if (attempts === 1 || count >= 4) break;
+  }
 
-  const audioSize = Math.max(
-    0,
-    ...formats.filter((f) => f.acodec && f.acodec !== "none" && (!f.vcodec || f.vcodec === "none"))
-      .map((f) => Number(f.filesize || f.filesize_approx || 0)),
-  );
+  if (!info || bestCount <= 0) {
+    return failure ?? { ok: false, code: "NO_FORMATS", detail: "no video stream published" };
+  }
+  const raw: RawFormat[] = Array.isArray(info.formats) ? info.formats : [];
+  const formats = raw.filter(isVideoFormat);
+  if (!formats.length) return { ok: false, code: "NO_FORMATS", detail: "no video stream published" };
 
-  const optionFor = (height: number): FormatOption => {
-    const near = formats
-      .filter((f) => f.vcodec && f.vcodec !== "none" && f.height && Number(f.height) <= height)
-      .sort((a, b) => Number(b.height) - Number(a.height))[0];
-    const videoSize = Number(near?.filesize || near?.filesize_approx || 0);
+  // One option per quality the source actually publishes, and each option names
+  // the format it will fetch, so the file matches the label the user picked.
+  const audio = pickAudio(raw);
+  // A watermarked copy is never the best answer when a clean one exists.
+  const clean = formats.filter((f) => !/watermark/i.test(String(f.format_note || "")));
+  const candidates = clean.length ? clean : formats;
+  const byQuality = new Map<string, { format: RawFormat; q: number }>();
+  for (const f of candidates) {
+    const { label, q } = qualityOf(f);
+    const current = byQuality.get(label);
+    if (!current || betterFormat(f, current.format)) byQuality.set(label, { format: f, q });
+  }
+
+  const ranked = Array.from(byQuality.entries())
+    .sort((a, b) => b[1].q - a[1].q)
+    .slice(0, 5);
+
+  const options: FormatOption[] = ranked.map(([label, entry], index) => {
+    const f = entry.format;
+    const videoOnly = String(f.acodec ?? "").toLowerCase() === "none";
+    const audioId = audio && audio.format_id ? String(audio.format_id) : "ba";
+    const exact = videoOnly ? `${f.format_id}+${audioId}` : String(f.format_id);
+    const longSide = Math.max(Number(f.height) || 0, Number(f.width) || 0);
+    const fallback = longSide ? `bv*[height<=${longSide}]+ba/b` : "bv*+ba/b";
+    const videoSize = Number(f.filesize || f.filesize_approx || 0);
+    const audioSize = videoOnly && audio ? Number(audio.filesize || audio.filesize_approx || 0) : 0;
     return {
-      id: `mp4-${height}`,
-      label: `${height}p`,
-      quality: `${height}p`,
-      ext: "mp4",
+      id: `q-${index}`,
+      label,
+      quality: label,
+      ext: f.ext === "webm" ? "webm" : "mp4",
       sizeBytes: videoSize ? videoSize + audioSize : null,
-      // avc1 first: AV1 saves bandwidth but does not play on older phones.
-      // The trailing /bv*+ba/b keeps a quality the source does not publish
-      // exactly (portrait videos report the long side as height) from failing.
-      selector: [
-        `bv*[height<=${height}][vcodec^=avc1]+ba[ext=m4a]`,
-        `bv*[height<=${height}][vcodec^=avc1]+ba`,
-        `bv*[height<=${height}][ext=mp4]+ba[ext=m4a]`,
-        `b[height<=${height}][ext=mp4]`,
-        `bv*[height<=${height}]+ba`,
-        `b[height<=${height}]`,
-        `bv*[vcodec^=avc1]+ba`,
-        `bv*+ba/b`,
-      ].join("/"),
-      merged: true,
+      selector: `${exact}/${fallback}`,
+      merged: videoOnly,
     };
-  };
+  });
 
-  const targets = [1080, 720, 480].filter((h) => heights.some((x) => x >= h));
-  if (!targets.length && heights.length) targets.push(heights[heights.length - 1]);
-  const options: FormatOption[] = targets.map(optionFor);
-  const top = heights[0];
-  if (top && !targets.includes(top)) {
-    options.unshift({ ...optionFor(top), id: "mp4-best", label: `${top}p (best)`, quality: `${top}p` });
-  }
   if (!options.length) {
     options.push({
-      id: "mp4-best",
+      id: "q-best",
       label: "Best available",
       quality: "auto",
       ext: "mp4",
@@ -296,7 +379,12 @@ export async function downloadToTemp(
   if (ffmpeg) args.push("--ffmpeg-location", ffmpeg, "--merge-output-format", "mp4");
   args.push("--", url);
 
-  const res = await runYtdlp(args, timeoutMs);
+  let res = await runYtdlp(args, timeoutMs);
+  if (!res.timedOut && res.code !== 0 && unstableHost(url)) {
+    // The format list is regenerated per request on these hosts; one retry
+    // usually lands on an extraction that still carries the chosen format.
+    res = await runYtdlp(args, timeoutMs);
+  }
   if (res.timedOut || res.code !== 0) {
     rmSync(dir, { recursive: true, force: true });
     return { ok: false, code: res.timedOut ? "TIMEOUT" : classify(res.stderr), detail: firstLine(res.stderr) };
