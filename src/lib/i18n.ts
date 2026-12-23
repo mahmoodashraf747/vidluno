@@ -33,7 +33,7 @@ const en = {
     cta: "Download",
   },
   hero: {
-    eyebrow: "Eight platforms · One input",
+    eyebrow: "Every platform we read · One input",
     titleLead: "Download Videos",
     titleAccent: "Easily and Quickly",
     sub: "Paste a link from TikTok, Instagram, YouTube, X, Facebook, Pinterest, Vimeo or Dailymotion. VIDLUNO finds the public video and hands you the file — no account, no app, no clutter.",
@@ -68,7 +68,7 @@ const en = {
   },
   platforms: {
     eyebrow: "Supported platforms",
-    title: "Eight platforms, one input",
+    title: "Every platform we read, one input",
     sub: "Every card below is a platform VIDLUNO reads today. The badge shows the state of its integration on this deployment.",
     live: "Working",
     testing: "Testing",
@@ -80,7 +80,7 @@ const en = {
     sub: "No accounts, no queues of ads, no fake buttons. Paste a link and get the file.",
     items: [
       {
-        title: "Eight platforms, one box",
+        title: "Every platform we read, one box",
         body: "TikTok, Instagram, Facebook, YouTube, X, Pinterest, Vimeo and Dailymotion all go through the same field.",
       },
       {
@@ -342,7 +342,7 @@ const ar: typeof en = {
     cta: "تحميل",
   },
   hero: {
-    eyebrow: "٨ منصات · خانة واحدة",
+    eyebrow: "كل منصة بنقراها · خانة واحدة",
     titleLead: "حمّل الفيديوهات",
     titleAccent: "بسهولة وسرعة",
     sub: "الصق رابط من تيك توك أو إنستجرام أو يوتيوب أو X أو فيسبوك أو بينترست أو فيميو أو ديلي موشن. VIDLUNO يجيب الفيديو العام ويسلّمك الملف — بدون حساب، بدون تطبيق، وبدون زحمة.",
@@ -377,7 +377,7 @@ const ar: typeof en = {
   },
   platforms: {
     eyebrow: "المنصات المدعومة",
-    title: "٨ منصات بخانة واحدة",
+    title: "كل منصة بنقراها بخانة واحدة",
     sub: "كل كارت هنا منصة VIDLUNO بيقراها فعلاً. العلامة بتوضح حالة التكامل على النسخة المنشورة.",
     live: "شغّال",
     testing: "تحت التجربة",
@@ -389,7 +389,7 @@ const ar: typeof en = {
     sub: "بدون حسابات، بدون طوابير إعلانات، وبدون أزرار وهمية. الصق الرابط وخد الملف.",
     items: [
       {
-        title: "٨ منصات في خانة واحدة",
+        title: "كل منصة بنقراها في خانة واحدة",
         body: "تيك توك، إنستجرام، فيسبوك، يوتيوب، X، بينترست، فيميو وديلي موشن — كلهم من نفس الخانة.",
       },
       { title: "بدون حساب", body: "لا تسجيل، لا دخول، ولا صفحة سجل. افتح، الصق، نزّل، واقفل." },

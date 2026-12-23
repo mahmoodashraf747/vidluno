@@ -15,10 +15,10 @@ export const PLATFORM_STATUS: Record<string, { state: PlatformState; note: Platf
     note: { en: "Public videos, every quality the post publishes", ar: "فيديوهات عامة، بكل الجودات اللي البوست بينشرها" },
   },
   instagram: {
-    state: "limited",
+    state: "unavailable",
     note: {
-      en: "Instagram is refusing this server's requests at the moment, so public reels fail here even though the same links work elsewhere",
-      ar: "إنستجرام بترفض طلبات السيرفر دلوقتي، فالريلز العامة بتفشل هنا مع إن نفس الروابط شغالة من شبكات تانية",
+      en: "Temporarily unavailable: Instagram is refusing this server's requests, so public reels fail here even though the same links work elsewhere",
+      ar: "غير متاحة مؤقتًا: إنستجرام بترفض طلبات السيرفر، فالريلز العامة بتفشل هنا مع إن نفس الروابط شغالة من شبكات تانية",
     },
   },
   facebook: {
@@ -26,10 +26,10 @@ export const PLATFORM_STATUS: Record<string, { state: PlatformState; note: Platf
     note: { en: "Public videos, SD and HD", ar: "فيديوهات عامة، SD وHD" },
   },
   youtube: {
-    state: "limited",
+    state: "unavailable",
     note: {
-      en: "YouTube asks this server to prove it is not a bot, so public videos fail here at the moment",
-      ar: "يوتيوب بيطلب من السيرفر إثبات إنه مش بوت، فالفيديوهات العامة بتفشل هنا دلوقتي",
+      en: "Temporarily unavailable: YouTube is asking this server to prove it is not a bot, so public videos fail here",
+      ar: "غير متاحة مؤقتًا: يوتيوب بيطلب من السيرفر إثبات إنه مش بوت، فالفيديوهات العامة بتفشل هنا",
     },
   },
   x: {
