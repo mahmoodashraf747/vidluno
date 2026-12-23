@@ -10,6 +10,7 @@ import { downloadToTemp } from "@/lib/ytdlp";
 import { detectPlatform } from "@/lib/platforms";
 import { platformAvailable, platformRefusal } from "@/lib/platform-status";
 import { errorResponse } from "@/lib/http-errors";
+import { acquireSlot, releaseSlot } from "@/lib/concurrency";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -38,19 +39,46 @@ export async function GET(req: Request) {
   }
 
   const maxMb = Number(process.env.MAX_DOWNLOAD_MB || 300);
-  const out = await downloadToTemp(payload.u, payload.s);
+  // One slot per download: the instance is small and a burst of requests would
+  // otherwise start an extractor for each one and slow all of them down.
+  if (!(await acquireSlot())) {
+    return errorResponse(req, "BUSY", 429);
+  }
+  let out: Awaited<ReturnType<typeof downloadToTemp>>;
+  try {
+    out = await downloadToTemp(payload.u, payload.s, 300_000, req.signal);
+  } catch (err) {
+    releaseSlot();
+    throw err;
+  }
   if (!out.ok) {
+    releaseSlot();
+    if (out.code === "ABORTED") return new Response(null, { status: 499 });
     const status = out.code === "TIMEOUT" ? 504 : out.code === "EXTRACTOR_MISSING" ? 503 : 422;
     return errorResponse(req, out.code, status);
   }
   if (out.size > maxMb * 1024 * 1024) {
+    releaseSlot();
     await rm(out.dir, { recursive: true, force: true });
     return errorResponse(req, "TOO_LARGE", 413);
   }
 
   // Temp files are swept on the next download request; this keeps the response stream intact.
   sweepTemp();
-  const stream = Readable.toWeb(createReadStream(out.file)) as ReadableStream<Uint8Array>;
+  const nodeStream = createReadStream(out.file);
+  // The temp directory lives exactly as long as the response: when the stream
+  // ends, errors or the client disappears, the slot is freed and the file is
+  // removed, instead of waiting for the next request to sweep it.
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    releaseSlot();
+    rm(out.dir, { recursive: true, force: true }).catch(() => {});
+  };
+  nodeStream.on("close", cleanup);
+  nodeStream.on("error", cleanup);
+  const stream = Readable.toWeb(nodeStream) as ReadableStream<Uint8Array>;
 
   return new NextResponse(stream, {
     headers: {

@@ -52,7 +52,7 @@ const BASE_ARGS = [
   "2",
 ];
 
-export type RunResult = { code: number | null; stdout: string; stderr: string; timedOut: boolean };
+export type RunResult = { code: number | null; stdout: string; stderr: string; timedOut: boolean; aborted?: boolean };
 
 /** The platform id when this URL belongs to a platform the site marks
  *  unavailable, so nothing downstream reaches an extractor for it. */
@@ -87,7 +87,7 @@ export function mediaProblem(file: string, size: number): string | null {
   return `unexpected header ${hex.slice(0, 8)}`;
 }
 
-export function runYtdlp(args: string[], timeoutMs = 60_000): Promise<RunResult> {
+export function runYtdlp(args: string[], timeoutMs = 60_000, signal?: AbortSignal): Promise<RunResult> {
   const bin = ytdlpPath();
   if (!bin) {
     return Promise.resolve({ code: -1, stdout: "", stderr: "EXTRACTOR_MISSING", timedOut: false });
@@ -101,6 +101,13 @@ export function runYtdlp(args: string[], timeoutMs = 60_000): Promise<RunResult>
       timedOut = true;
       child.kill("SIGKILL");
     }, timeoutMs);
+    // The visitor closed the tab or navigated away: stop the extractor now
+    // instead of leaving it to finish work nobody will receive.
+    const onAbort = () => child.kill("SIGKILL");
+    if (signal) {
+      if (signal.aborted) onAbort();
+      else signal.addEventListener("abort", onAbort, { once: true });
+    }
     child.stdout.on("data", (d) => {
       if (stdout.length < 8_000_000) stdout += d.toString();
     });
@@ -109,11 +116,13 @@ export function runYtdlp(args: string[], timeoutMs = 60_000): Promise<RunResult>
     });
     child.on("close", (code) => {
       clearTimeout(timer);
-      resolve({ code, stdout, stderr, timedOut });
+      if (signal) signal.removeEventListener("abort", onAbort);
+      resolve({ code, stdout, stderr, timedOut, aborted: Boolean(signal?.aborted) });
     });
     child.on("error", (err) => {
       clearTimeout(timer);
-      resolve({ code: -1, stdout, stderr: String(err), timedOut });
+      if (signal) signal.removeEventListener("abort", onAbort);
+      resolve({ code: -1, stdout, stderr: String(err), timedOut, aborted: Boolean(signal?.aborted) });
     });
   });
 }
@@ -370,10 +379,12 @@ export async function downloadToTemp(
   url: string,
   selector: string,
   timeoutMs = 300_000,
+  signal?: AbortSignal,
 ): Promise<{ ok: true; file: string; size: number; dir: string } | { ok: false; code: string; detail: string }> {
   const blocked = unavailablePlatform(url);
   if (blocked) return { ok: false, code: "PLATFORM_UNAVAILABLE", detail: blocked };
-  if (selector.startsWith("vimeo-") && vimeoIds(url)) return downloadVimeo(url, selector, timeoutMs);
+  if (signal?.aborted) return { ok: false, code: "ABORTED", detail: "client went away" };
+  if (selector.startsWith("vimeo-") && vimeoIds(url)) return downloadVimeo(url, selector, timeoutMs, signal);
   const bin = ytdlpPath();
   if (!bin) return { ok: false, code: "EXTRACTOR_MISSING", detail: "" };
   const dir = path.join(os.tmpdir(), `vidluno-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
@@ -390,7 +401,11 @@ export async function downloadToTemp(
   if (ffmpeg) args.push("--ffmpeg-location", ffmpeg, "--merge-output-format", "mp4");
   args.push("--", url);
 
-  const res = await runYtdlp(args, timeoutMs);
+  const res = await runYtdlp(args, timeoutMs, signal);
+  if (res.aborted) {
+    rmSync(dir, { recursive: true, force: true });
+    return { ok: false, code: "ABORTED", detail: "client went away" };
+  }
   if (res.timedOut || res.code !== 0) {
     rmSync(dir, { recursive: true, force: true });
     return { ok: false, code: res.timedOut ? "TIMEOUT" : classify(res.stderr), detail: firstLine(res.stderr) };
@@ -410,6 +425,7 @@ async function downloadVimeo(
   url: string,
   selector: string,
   timeoutMs: number,
+  signal?: AbortSignal,
 ): Promise<{ ok: true; file: string; size: number; dir: string } | { ok: false; code: string; detail: string }> {
   const dir = path.join(os.tmpdir(), `vidluno-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
   mkdirSync(dir, { recursive: true });
@@ -430,7 +446,11 @@ async function downloadVimeo(
     const args = ["-f", "bv*+ba/b", ...BASE_ARGS, "--no-mtime", "-o", path.join(dir, "media.%(ext)s")];
     if (ffmpeg) args.push("--ffmpeg-location", ffmpeg, "--merge-output-format", "mp4");
     args.push("--", info.hlsUrl);
-    const res = await runYtdlp(args, timeoutMs);
+    const res = await runYtdlp(args, timeoutMs, signal);
+    if (res.aborted) {
+      rmSync(dir, { recursive: true, force: true });
+      return { ok: false, code: "ABORTED", detail: "client went away" };
+    }
     if (res.timedOut || res.code !== 0) {
       rmSync(dir, { recursive: true, force: true });
       return { ok: false, code: res.timedOut ? "TIMEOUT" : classify(res.stderr), detail: firstLine(res.stderr) };
@@ -454,7 +474,7 @@ async function downloadVimeo(
   try {
     const res = await fetch(pick.url, {
       headers: { "user-agent": "Mozilla/5.0", referer: "https://player.vimeo.com/" },
-      signal: AbortSignal.timeout(timeoutMs),
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]) : AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok || !res.body) {
       rmSync(dir, { recursive: true, force: true });
