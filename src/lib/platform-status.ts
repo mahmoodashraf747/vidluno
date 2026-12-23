@@ -33,10 +33,10 @@ export const PLATFORM_STATUS: Record<string, { state: PlatformState; note: Platf
     },
   },
   x: {
-    state: "testing",
+    state: "working",
     note: {
-      en: "Being verified with public video posts before we call it working",
-      ar: "تحت التحقق بروابط فيديو عامة قبل ما نقول إنها شغالة",
+      en: "Public video posts, every quality the post publishes",
+      ar: "منشورات الفيديو العامة، بكل الجودات اللي المنشور بينزلها",
     },
   },
   pinterest: {
