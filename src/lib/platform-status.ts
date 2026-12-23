@@ -15,10 +15,10 @@ export const PLATFORM_STATUS: Record<string, { state: PlatformState; note: Platf
     note: { en: "Public videos, every quality the post publishes", ar: "فيديوهات عامة، بكل الجودات اللي البوست بينشرها" },
   },
   instagram: {
-    state: "unavailable",
+    state: "testing",
     note: {
-      en: "Temporarily unavailable: Instagram is refusing this server's requests, so public reels fail here even though the same links work elsewhere",
-      ar: "غير متاحة مؤقتًا: إنستجرام بترفض طلبات السيرفر، فالريلز العامة بتفشل هنا مع إن نفس الروابط شغالة من شبكات تانية",
+      en: "Being tested from this server: public reels only, and a post that needs a login is refused",
+      ar: "تحت الاختبار من السيرفر: الريلز العامة بس، وأي منشور محتاج تسجيل دخول بيترفض",
     },
   },
   facebook: {
