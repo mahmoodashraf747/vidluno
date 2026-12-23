@@ -304,7 +304,10 @@ export async function extractInfo(url: string): Promise<
     if (!current || betterFormat(f, current.format)) byQuality.set(label, { format: f, q });
   }
 
-  const ranked = Array.from(byQuality.entries())
+  const entries = Array.from(byQuality.entries());
+  const labelled = entries.filter(([, entry]) => entry.q > 0);
+  // Drop "Auto" style entries when the source also published real dimensions.
+  const ranked = (labelled.length ? labelled : entries)
     .sort((a, b) => b[1].q - a[1].q)
     .slice(0, 5);
 
