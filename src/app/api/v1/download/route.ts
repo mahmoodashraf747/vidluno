@@ -9,6 +9,7 @@ import { ALLOWED_SELECTOR, verifyDownloadToken } from "@/lib/tokens";
 import { downloadToTemp } from "@/lib/ytdlp";
 import { detectPlatform } from "@/lib/platforms";
 import { platformAvailable, platformRefusal } from "@/lib/platform-status";
+import { errorResponse } from "@/lib/http-errors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,17 +19,17 @@ export async function GET(req: Request) {
   const ip = clientIp(req);
   const rl = rateLimit(`download:${ip}`, 15, 10 * 60_000);
   if (!rl.ok) {
-    return NextResponse.json({ ok: false, code: "RATE_LIMITED" }, { status: 429 });
+    return errorResponse(req, "RATE_LIMITED", 429);
   }
 
   const token = new URL(req.url).searchParams.get("t") || "";
   const payload = verifyDownloadToken(token);
   if (!payload) {
-    return NextResponse.json({ ok: false, code: "BAD_TOKEN" }, { status: 400 });
+    return errorResponse(req, "BAD_TOKEN", 400);
   }
   const platform = detectPlatform(payload.u);
   if (!platform || !ALLOWED_SELECTOR.test(payload.s)) {
-    return NextResponse.json({ ok: false, code: "UNSUPPORTED_PLATFORM" }, { status: 422 });
+    return errorResponse(req, "UNSUPPORTED_PLATFORM", 422);
   }
   // A token minted while a platform was offered must not survive the platform
   // being turned off, so the same rule is applied again here.
@@ -40,11 +41,11 @@ export async function GET(req: Request) {
   const out = await downloadToTemp(payload.u, payload.s);
   if (!out.ok) {
     const status = out.code === "TIMEOUT" ? 504 : out.code === "EXTRACTOR_MISSING" ? 503 : 422;
-    return NextResponse.json({ ok: false, code: out.code }, { status });
+    return errorResponse(req, out.code, status);
   }
   if (out.size > maxMb * 1024 * 1024) {
     await rm(out.dir, { recursive: true, force: true });
-    return NextResponse.json({ ok: false, code: "TOO_LARGE" }, { status: 413 });
+    return errorResponse(req, "TOO_LARGE", 413);
   }
 
   // Temp files are swept on the next download request; this keeps the response stream intact.
