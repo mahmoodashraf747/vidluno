@@ -54,22 +54,6 @@ const BASE_ARGS = [
 
 export type RunResult = { code: number | null; stdout: string; stderr: string; timedOut: boolean };
 
-/** Dailymotion randomises request headers per call, so one extraction can come
- *  back with the full ladder and the next with only the bottom rung, or with
- *  nothing. Those hosts get several attempts and the fullest answer wins. */
-/** Dailymotion randomises request headers per call, so one extraction can come
- *  back with the full ladder and the next with only the bottom rung, or with
- *  nothing. Those hosts get several attempts and the fullest answer wins. */
-function unstableHost(url: string): boolean {
-  try {
-    const host = new URL(url).hostname.replace(/^www\./, "");
-    return /(^|\.)(dailymotion\.com|dai\.ly)$/i.test(host);
-  } catch {
-    return false;
-  }
-}
-
-
 /** The platform id when this URL belongs to a platform the site marks
  *  unavailable, so nothing downstream reaches an extractor for it. */
 export function unavailablePlatform(url: string): string | null {
@@ -254,42 +238,20 @@ export async function extractInfo(url: string): Promise<
   const blocked = unavailablePlatform(url);
   if (blocked) return { ok: false, code: "PLATFORM_UNAVAILABLE", detail: blocked };
   if (vimeoIds(url)) return extractVimeo(url);
-  const attempts = unstableHost(url) ? 3 : 1;
-  let info: any = null;
-  let bestCount = -1;
-  let failure: { ok: false; code: string; detail: string } | null = null;
-
-  for (let attempt = 0; attempt < attempts; attempt++) {
-    const res = await runYtdlp(["-J", ...BASE_ARGS, "--", url], 75_000);
-    if (res.stderr === "EXTRACTOR_MISSING") return { ok: false, code: "EXTRACTOR_MISSING", detail: "" };
-    if (res.timedOut) {
-      failure = { ok: false, code: "TIMEOUT", detail: "extractor timed out" };
-      continue;
-    }
-    if (res.code !== 0 || !res.stdout.trim()) {
-      failure = { ok: false, code: classify(res.stderr), detail: firstLine(res.stderr) };
-      continue;
-    }
-    let parsed: any;
-    try {
-      parsed = JSON.parse(res.stdout);
-    } catch {
-      failure = { ok: false, code: "SERVER_ERROR", detail: "unreadable extractor output" };
-      continue;
-    }
-    if (parsed?._type === "playlist" && Array.isArray(parsed.entries) && parsed.entries.length) {
-      parsed = parsed.entries[0];
-    }
-    const count = Array.isArray(parsed?.formats) ? parsed.formats.filter(isVideoFormat).length : 0;
-    if (count > bestCount) {
-      bestCount = count;
-      info = parsed;
-    }
-    if (attempts === 1 || count >= 4) break;
+  const res = await runYtdlp(["-J", ...BASE_ARGS, "--", url], 75_000);
+  if (res.stderr === "EXTRACTOR_MISSING") return { ok: false, code: "EXTRACTOR_MISSING", detail: "" };
+  if (res.timedOut) return { ok: false, code: "TIMEOUT", detail: "extractor timed out" };
+  if (res.code !== 0 || !res.stdout.trim()) {
+    return { ok: false, code: classify(res.stderr), detail: firstLine(res.stderr) };
   }
-
-  if (!info || bestCount <= 0) {
-    return failure ?? { ok: false, code: "NO_FORMATS", detail: "no video stream published" };
+  let info: any;
+  try {
+    info = JSON.parse(res.stdout);
+  } catch {
+    return { ok: false, code: "SERVER_ERROR", detail: "unreadable extractor output" };
+  }
+  if (info?._type === "playlist" && Array.isArray(info.entries) && info.entries.length) {
+    info = info.entries[0];
   }
   const raw: RawFormat[] = Array.isArray(info.formats) ? info.formats : [];
   const formats = raw.filter(isVideoFormat);
@@ -387,12 +349,7 @@ export async function downloadToTemp(
   if (ffmpeg) args.push("--ffmpeg-location", ffmpeg, "--merge-output-format", "mp4");
   args.push("--", url);
 
-  let res = await runYtdlp(args, timeoutMs);
-  if (!res.timedOut && res.code !== 0 && unstableHost(url)) {
-    // The format list is regenerated per request on these hosts; one retry
-    // usually lands on an extraction that still carries the chosen format.
-    res = await runYtdlp(args, timeoutMs);
-  }
+  const res = await runYtdlp(args, timeoutMs);
   if (res.timedOut || res.code !== 0) {
     rmSync(dir, { recursive: true, force: true });
     return { ok: false, code: res.timedOut ? "TIMEOUT" : classify(res.stderr), detail: firstLine(res.stderr) };
