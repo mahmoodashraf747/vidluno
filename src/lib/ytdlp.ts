@@ -253,24 +253,24 @@ export async function extractInfo(url: string): Promise<
   const attempts = unstableHost(url) ? 3 : 1;
   let info: any = null;
   let bestCount = -1;
-  let failure: { code: string; detail: string } | null = null;
+  let failure: { ok: false; code: string; detail: string } | null = null;
 
   for (let attempt = 0; attempt < attempts; attempt++) {
     const res = await runYtdlp(["-J", ...BASE_ARGS, ...hostArgs(url), "--", url], 75_000);
     if (res.stderr === "EXTRACTOR_MISSING") return { ok: false, code: "EXTRACTOR_MISSING", detail: "" };
     if (res.timedOut) {
-      failure = { code: "TIMEOUT", detail: "extractor timed out" };
+      failure = { ok: false, code: "TIMEOUT", detail: "extractor timed out" };
       continue;
     }
     if (res.code !== 0 || !res.stdout.trim()) {
-      failure = { code: classify(res.stderr), detail: firstLine(res.stderr) };
+      failure = { ok: false, code: classify(res.stderr), detail: firstLine(res.stderr) };
       continue;
     }
     let parsed: any;
     try {
       parsed = JSON.parse(res.stdout);
     } catch {
-      failure = { code: "SERVER_ERROR", detail: "unreadable extractor output" };
+      failure = { ok: false, code: "SERVER_ERROR", detail: "unreadable extractor output" };
       continue;
     }
     if (parsed?._type === "playlist" && Array.isArray(parsed.entries) && parsed.entries.length) {
