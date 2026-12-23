@@ -1,0 +1,201 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { DownloadIcon, LinkIcon } from "./Icons";
+import type { Dict, Locale } from "@/lib/i18n";
+
+type Format = { id: string; label: string; quality: string; ext: string; sizeBytes: number | null; url: string };
+type ResolveOk = {
+  ok: true;
+  platform: { id: string; name: string };
+  media: { title: string; author: string | null; durationSec: number | null; thumbnail: string | null; webpageUrl: string };
+  formats: Format[];
+  notices: string[];
+};
+type ResolveErr = { ok: false; code: string; retryAfter?: number };
+
+const fmtSize = (bytes: number | null) => {
+  if (!bytes) return "";
+  const mb = bytes / (1024 * 1024);
+  return mb >= 1024 ? `${(mb / 1024).toFixed(1)} GB` : `${mb < 10 ? mb.toFixed(1) : Math.round(mb)} MB`;
+};
+
+const fmtDuration = (sec: number | null) => {
+  if (!sec) return "";
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  return h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
+};
+
+export function Downloader({ dict, locale }: { dict: Dict; locale: Locale }) {
+  const [url, setUrl] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<ResolveOk | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [downloading, setDownloading] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const message = (code: string) =>
+    (dict.result.errors as Record<string, string>)[code] || dict.result.errors.SERVER_ERROR;
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!url.trim() || busy) return;
+    setBusy(true);
+    setError(null);
+    setResult(null);
+    setDownloading(null);
+    try {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE || ""}/api/v1/resolve`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: url.trim() }),
+      });
+      const data = (await res.json()) as ResolveOk | ResolveErr;
+      if (data.ok) {
+        setResult(data);
+      } else {
+        setError(message(data.code));
+      }
+    } catch {
+      setError(message("NETWORK"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="downloader" id="download">
+      <form onSubmit={submit} className="urlbar">
+        <span className="lead" aria-hidden="true">
+          <LinkIcon size={20} />
+        </span>
+        <label htmlFor="video-url" className="sr-only" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
+          Video URL
+        </label>
+        <input
+          id="video-url"
+          ref={inputRef}
+          type="url"
+          inputMode="url"
+          dir="ltr"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder={dict.hero.placeholder}
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          aria-describedby="url-hint"
+        />
+        <button type="submit" className="btn btn-primary" disabled={busy || !url.trim()}>
+          {busy ? (
+            <>
+              <span className="spinner" aria-hidden="true" />
+              {dict.hero.buttonBusy}
+            </>
+          ) : (
+            <>
+              <DownloadIcon size={18} />
+              {dict.hero.button}
+            </>
+          )}
+        </button>
+      </form>
+      <p className="hint-row" id="url-hint">
+        {dict.hero.hint}
+      </p>
+
+      <div className="result" aria-live="polite">
+        {error && (
+          <div className="alert alert-error" role="alert">
+            <span aria-hidden="true">!</span>
+            <span>{error}</span>
+          </div>
+        )}
+
+        {busy && !result && (
+          <div className="glass result-card">
+            <div className="result-media">
+              <div className="skeleton result-thumb" />
+              <div style={{ flex: 1, display: "grid", gap: 10 }}>
+                <div className="skeleton" style={{ height: 18, width: "70%" }} />
+                <div className="skeleton" style={{ height: 14, width: "40%" }} />
+              </div>
+            </div>
+            <div className="skeleton" style={{ height: 48 }} />
+          </div>
+        )}
+
+        {result && (
+          <div className="glass result-card">
+            <div className="result-media">
+              {result.media.thumbnail ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="result-thumb" src={result.media.thumbnail} alt="" loading="lazy" />
+              ) : (
+                <div className="result-thumb" />
+              )}
+              <div className="result-meta">
+                <h3>{result.media.title}</h3>
+                <div className="sub">
+                  <span>{result.platform.name}</span>
+                  {result.media.author && (
+                    <>
+                      <span className="sep" />
+                      <span>
+                        {dict.result.by} {result.media.author}
+                      </span>
+                    </>
+                  )}
+                  {result.media.durationSec ? (
+                    <>
+                      <span className="sep" />
+                      <span>{fmtDuration(result.media.durationSec)}</span>
+                    </>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+
+            <div className="formats">
+              {result.formats.map((f) => (
+                <div className="format-row" key={f.id}>
+                  <span className="tag">{f.ext}</span>
+                  <span className="label">{f.label}</span>
+                  <span className="size">{fmtSize(f.sizeBytes)}</span>
+                  <a
+                    className="btn btn-primary btn-sm"
+                    href={`${process.env.NEXT_PUBLIC_API_BASE || ""}${f.url}`}
+                    download
+                    onClick={() => {
+                      setDownloading(f.id);
+                      window.setTimeout(() => setDownloading((v) => (v === f.id ? null : v)), 90_000);
+                    }}
+                  >
+                    {downloading === f.id ? (
+                      <>
+                        <span className="spinner" aria-hidden="true" />
+                        {dict.result.preparing}
+                      </>
+                    ) : (
+                      <>
+                        <DownloadIcon size={16} />
+                        {dict.result.download}
+                      </>
+                    )}
+                  </a>
+                </div>
+              ))}
+            </div>
+            {result.notices?.includes("NO_MERGE") && (
+              <div className="alert alert-info">
+                <span aria-hidden="true">i</span>
+                <span>{locale === "ar" ? "الجودة الأعلى قد تتطلب دمج الصوت مع الصورة، وهي غير متاحة على هذه النسخة." : "The highest quality needs audio and video merged, which is not enabled on this deployment."}</span>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
