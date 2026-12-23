@@ -1,7 +1,10 @@
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, rmSync, statSync } from "node:fs";
+import { createWriteStream, existsSync, mkdirSync, rmSync, statSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
+import { fetchVimeoInfo, vimeoIds } from "./vimeo";
 
 const CANDIDATES = [
   process.env.YTDLP_PATH,
@@ -48,6 +51,19 @@ const BASE_ARGS = [
 ];
 
 export type RunResult = { code: number | null; stdout: string; stderr: string; timedOut: boolean };
+
+/**
+ * Per-host extractor arguments. Dailymotion only answers a browser TLS
+ * fingerprint, so its extractor needs impersonation; the standalone yt-dlp
+ * build bundles curl_cffi for it.
+ */
+function hostArgs(url: string): string[] {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    if (/(^|\.)(dailymotion\.com|dai\.ly)$/i.test(host)) return ["--impersonate", "chrome"];
+  } catch {}
+  return [];
+}
 
 export function runYtdlp(args: string[], timeoutMs = 60_000): Promise<RunResult> {
   const bin = ytdlpPath();
@@ -111,10 +127,61 @@ type RawFormat = {
   tbr?: number | null;
 };
 
+/** Vimeo: read the public player config instead of yt-dlp, which now wants a session. */
+async function extractVimeo(
+  url: string,
+): Promise<{ ok: true; media: MediaInfo; formats: FormatOption[] } | { ok: false; code: string; detail: string }> {
+  const result = await fetchVimeoInfo(url);
+  if (!result.ok) return result;
+  const info = result.info;
+
+  const formats: FormatOption[] = info.progressive.map((p) => ({
+    id: `vimeo-${p.height}`,
+    label: `${p.height}p`,
+    quality: `${p.height}p`,
+    ext: "mp4",
+    sizeBytes: null,
+    selector: `vimeo-${p.height}`,
+    merged: false,
+  }));
+
+  if (!formats.length && info.hlsUrl) {
+    formats.push({
+      id: "vimeo-hls",
+      label: "Best available",
+      quality: "auto",
+      ext: "mp4",
+      sizeBytes: null,
+      selector: "vimeo-hls",
+      merged: true,
+    });
+  }
+  if (!formats.length) {
+    return info.drm
+      ? { ok: false, code: "PROTECTED", detail: "vimeo serves this video with DRM" }
+      : { ok: false, code: "NO_FORMATS", detail: "no downloadable stream published" };
+  }
+
+  return {
+    ok: true,
+    media: {
+      title: info.title,
+      author: null,
+      durationSec: info.durationSec,
+      thumbnail: info.thumbnail,
+      webpageUrl: url,
+      extractor: "vimeo",
+      isLive: false,
+    },
+    formats,
+  };
+}
+
 export async function extractInfo(url: string): Promise<
   { ok: true; media: MediaInfo; formats: FormatOption[] } | { ok: false; code: string; detail: string }
 > {
-  const res = await runYtdlp(["-J", ...BASE_ARGS, "--", url], 75_000);
+  if (vimeoIds(url)) return extractVimeo(url);
+  const res = await runYtdlp(["-J", ...BASE_ARGS, ...hostArgs(url), "--", url], 75_000);
   if (res.stderr === "EXTRACTOR_MISSING") return { ok: false, code: "EXTRACTOR_MISSING", detail: "" };
   if (res.timedOut) return { ok: false, code: "TIMEOUT", detail: "extractor timed out" };
   if (res.code !== 0 || !res.stdout.trim()) {
@@ -154,7 +221,9 @@ export async function extractInfo(url: string): Promise<
       quality: `${height}p`,
       ext: "mp4",
       sizeBytes: videoSize ? videoSize + audioSize : null,
-      selector: `bv*[height<=${height}][ext=mp4]+ba[ext=m4a]/b[height<=${height}][ext=mp4]/bv*[height<=${height}]+ba/b[height<=${height}]`,
+      // The trailing /bv*+ba/b keeps a quality that the source does not publish exactly
+      // (portrait videos report the long side as height) from failing outright.
+      selector: `bv*[height<=${height}][ext=mp4]+ba[ext=m4a]/b[height<=${height}][ext=mp4]/bv*[height<=${height}]+ba/b[height<=${height}]/bv*+ba/b`,
       merged: true,
     };
   };
@@ -199,6 +268,7 @@ export async function downloadToTemp(
   selector: string,
   timeoutMs = 300_000,
 ): Promise<{ ok: true; file: string; size: number; dir: string } | { ok: false; code: string; detail: string }> {
+  if (selector.startsWith("vimeo-") && vimeoIds(url)) return downloadVimeo(url, selector, timeoutMs);
   const bin = ytdlpPath();
   if (!bin) return { ok: false, code: "EXTRACTOR_MISSING", detail: "" };
   const dir = path.join(os.tmpdir(), `vidluno-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
@@ -208,6 +278,7 @@ export async function downloadToTemp(
     "-f",
     selector,
     ...BASE_ARGS,
+    ...hostArgs(url),
     "--no-mtime",
     "-o",
     path.join(dir, "media.%(ext)s"),
@@ -226,6 +297,69 @@ export async function downloadToTemp(
   if (!file) {
     rmSync(dir, { recursive: true, force: true });
     return { ok: false, code: "SERVER_ERROR", detail: "no output file" };
+  }
+  return { ok: true, file, size: statSync(file).size, dir };
+}
+
+/** Streams a Vimeo progressive rendition (or its HLS playlist through yt-dlp) to a temp file. */
+async function downloadVimeo(
+  url: string,
+  selector: string,
+  timeoutMs: number,
+): Promise<{ ok: true; file: string; size: number; dir: string } | { ok: false; code: string; detail: string }> {
+  const dir = path.join(os.tmpdir(), `vidluno-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
+  mkdirSync(dir, { recursive: true });
+
+  const result = await fetchVimeoInfo(url);
+  if (!result.ok) {
+    rmSync(dir, { recursive: true, force: true });
+    return { ok: false, code: result.code, detail: result.detail };
+  }
+  const info = result.info;
+
+  if (selector === "vimeo-hls") {
+    if (!info.hlsUrl) {
+      rmSync(dir, { recursive: true, force: true });
+      return { ok: false, code: "NO_FORMATS", detail: "no playlist published" };
+    }
+    const ffmpeg = ffmpegPath();
+    const args = ["-f", "bv*+ba/b", ...BASE_ARGS, "--no-mtime", "-o", path.join(dir, "media.%(ext)s")];
+    if (ffmpeg) args.push("--ffmpeg-location", ffmpeg, "--merge-output-format", "mp4");
+    args.push("--", info.hlsUrl);
+    const res = await runYtdlp(args, timeoutMs);
+    if (res.timedOut || res.code !== 0) {
+      rmSync(dir, { recursive: true, force: true });
+      return { ok: false, code: res.timedOut ? "TIMEOUT" : classify(res.stderr), detail: firstLine(res.stderr) };
+    }
+    const file = ["media.mp4", "media.webm", "media.mkv"].map((n) => path.join(dir, n)).find((p) => existsSync(p));
+    if (!file) {
+      rmSync(dir, { recursive: true, force: true });
+      return { ok: false, code: "SERVER_ERROR", detail: "no output file" };
+    }
+    return { ok: true, file, size: statSync(file).size, dir };
+  }
+
+  const height = Number(selector.replace("vimeo-", ""));
+  const pick = info.progressive.find((p) => p.height === height) ?? info.progressive[0];
+  if (!pick) {
+    rmSync(dir, { recursive: true, force: true });
+    return { ok: false, code: "NO_FORMATS", detail: "that quality is gone" };
+  }
+
+  const file = path.join(dir, "media.mp4");
+  try {
+    const res = await fetch(pick.url, {
+      headers: { "user-agent": "Mozilla/5.0", referer: "https://player.vimeo.com/" },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!res.ok || !res.body) {
+      rmSync(dir, { recursive: true, force: true });
+      return { ok: false, code: "UNAVAILABLE", detail: `cdn returned ${res.status}` };
+    }
+    await pipeline(Readable.fromWeb(res.body as any), createWriteStream(file));
+  } catch {
+    rmSync(dir, { recursive: true, force: true });
+    return { ok: false, code: "TIMEOUT", detail: "cdn did not finish sending" };
   }
   return { ok: true, file, size: statSync(file).size, dir };
 }

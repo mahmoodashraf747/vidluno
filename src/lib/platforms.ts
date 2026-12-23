@@ -71,7 +71,7 @@ export const PLATFORMS: Platform[] = [
     hosts: /(^|\.)(vimeo\.com|player\.vimeo\.com)$/i,
     color: "#1AB7EA",
     icon: "vimeo",
-    status: "testing",
+    status: "live",
   },
   {
     id: "dailymotion",
@@ -79,7 +79,7 @@ export const PLATFORMS: Platform[] = [
     hosts: /(^|\.)(dailymotion\.com|dai\.ly)$/i,
     color: "#00AAFF",
     icon: "dailymotion",
-    status: "testing",
+    status: "live",
   },
   {
     id: "reddit",
