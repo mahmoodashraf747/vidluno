@@ -59,6 +59,20 @@ export function Downloader({ dict, locale }: { dict: Dict; locale: Locale }) {
   const [downloading, setDownloading] = useState<string | null>(null);
   const [elapsed, setElapsed] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const resetTimer = useRef<number | null>(null);
+
+  // Coming back to the tab means the browser has taken the download, so the
+  // button goes back to its normal state instead of staying on preparing.
+  useEffect(() => {
+    const clear = () => setDownloading(null);
+    window.addEventListener(focus, clear);
+    document.addEventListener("visibilitychange", clear);
+    return () => {
+      window.removeEventListener(focus, clear);
+      document.removeEventListener("visibilitychange", clear);
+      if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    };
+  }, []);
 
   // Something has to move on screen while the extractor works, so the visitor
   // sees the link being read instead of a blank card.
@@ -211,7 +225,12 @@ export function Downloader({ dict, locale }: { dict: Dict; locale: Locale }) {
                     download
                     onClick={() => {
                       setDownloading(f.id);
-                      window.setTimeout(() => setDownloading((v) => (v === f.id ? null : v)), 90_000);
+                      // The download is a browser navigation, so this page never
+                      // hears that it finished. Keep the label only for as long
+                      // as the server is actually preparing the file, then give
+                      // the button back instead of spinning for a minute and a half.
+                      if (resetTimer.current) window.clearTimeout(resetTimer.current);
+                      resetTimer.current = window.setTimeout(() => setDownloading(null), 20_000);
                     }}
                   >
                     {downloading === f.id ? (
