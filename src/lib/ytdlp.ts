@@ -64,6 +64,18 @@ function unstableHost(url: string): boolean {
   }
 }
 
+/** Dailymotion randomises request headers per call, so one extraction can come
+ *  back with the full ladder and the next with only the bottom rung, or with
+ *  nothing. Those hosts get several attempts and the fullest answer wins. */
+function unstableHost(url: string): boolean {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    return /(^|\.)(dailymotion\.com|dai\.ly)$/i.test(host);
+  } catch {
+    return false;
+  }
+}
+
 function hostArgs(url: string): string[] {
   try {
     const host = new URL(url).hostname.replace(/^www\./, "");
