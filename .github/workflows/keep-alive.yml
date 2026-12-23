@@ -1,17 +1,16 @@
 name: keep-alive
 
-# Render's free web instance spins down after 15 minutes without traffic,
-# so the first visitor waits through a cold start. Two offset schedules keep
-# the service warm inside the hours people actually use it: 07:00-01:00
-# Cairo, which is 05:00-23:00 UTC (cron always runs on UTC). Staying inside
-# that window keeps monthly use near 540 of the 750 free instance hours, so a
-# long month plus deploys cannot push the service over its free allowance.
-# No secrets, no paid plan, no extra account.
+# Render's free web instance spins down after 15 minutes without traffic, so
+# the first visitor after a quiet spell waits through a cold start. One small
+# request every ten minutes keeps it awake around the clock.
+#
+# Cost note: running 24/7 uses roughly 720 hours in a 30-day month and 744 in a
+# 31-day month, against Render's 750 free instance hours. Deploys and restarts
+# add to that, so a long month can come close to the limit; the job below is a
+# single short curl to keep the GitHub Actions minutes negligible.
 on:
   schedule:
-    - cron: "*/10 5-22 * * *"
-    - cron: "4,14,24,34,44,54 5-22 * * *"
-    - cron: "0 23 * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:
