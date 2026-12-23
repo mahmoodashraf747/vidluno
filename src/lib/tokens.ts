@@ -46,4 +46,4 @@ export function safeFileName(title: string, quality: string): string {
   return `${base}-${quality}.mp4`;
 }
 
-export const ALLOWED_SELECTOR = /^[a-z0-9*+\[\]<=>._/-]{1,180}$/i;
+export const ALLOWED_SELECTOR = /^[a-z0-9*+\[\]<=>^._/-]{1,400}$/i;

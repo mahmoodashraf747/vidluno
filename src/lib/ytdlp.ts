@@ -221,9 +221,19 @@ export async function extractInfo(url: string): Promise<
       quality: `${height}p`,
       ext: "mp4",
       sizeBytes: videoSize ? videoSize + audioSize : null,
-      // The trailing /bv*+ba/b keeps a quality that the source does not publish exactly
-      // (portrait videos report the long side as height) from failing outright.
-      selector: `bv*[height<=${height}][ext=mp4]+ba[ext=m4a]/b[height<=${height}][ext=mp4]/bv*[height<=${height}]+ba/b[height<=${height}]/bv*+ba/b`,
+      // avc1 first: AV1 saves bandwidth but does not play on older phones.
+      // The trailing /bv*+ba/b keeps a quality the source does not publish
+      // exactly (portrait videos report the long side as height) from failing.
+      selector: [
+        `bv*[height<=${height}][vcodec^=avc1]+ba[ext=m4a]`,
+        `bv*[height<=${height}][vcodec^=avc1]+ba`,
+        `bv*[height<=${height}][ext=mp4]+ba[ext=m4a]`,
+        `b[height<=${height}][ext=mp4]`,
+        `bv*[height<=${height}]+ba`,
+        `b[height<=${height}]`,
+        `bv*[vcodec^=avc1]+ba`,
+        `bv*+ba/b`,
+      ].join("/"),
       merged: true,
     };
   };
