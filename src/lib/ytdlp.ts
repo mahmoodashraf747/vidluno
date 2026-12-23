@@ -145,10 +145,17 @@ export type FormatOption = {
   sizeBytes: number | null;
   selector: string;
   merged: boolean;
+  /** The platform's own file URL, when this quality is a single file. It lets
+   *  the download skip a second extraction; merged qualities have no single
+   *  URL and fall back to the extractor. */
+  directUrl?: string | null;
+  directHeaders?: Record<string, string> | null;
 };
 
 type RawFormat = {
   format_id?: string;
+  url?: string;
+  http_headers?: Record<string, string>;
   ext?: string;
   height?: number | null;
   width?: number | null;
@@ -328,6 +335,8 @@ export async function extractInfo(url: string): Promise<
       sizeBytes: videoSize ? videoSize + audioSize : null,
       selector: `${exact}/${fallback}`,
       merged: videoOnly,
+      directUrl: !videoOnly && typeof f.url === "string" ? f.url : null,
+      directHeaders: !videoOnly && f.http_headers ? (f.http_headers as Record<string, string>) : null,
     };
   });
 
@@ -373,6 +382,52 @@ function finish(
     return { ok: false, code: "INVALID_MEDIA", detail: problem };
   }
   return { ok: true, file, size, dir };
+}
+
+/** Downloads the platform's own file URL with the headers it asks for, which
+ *  skips a second extraction. Anything unexpected (a refusal, a short read, a
+ *  size that does not match what the extractor promised) returns ok:false so
+ *  the caller can fall back to a fresh extraction. */
+export async function fetchDirectToTemp(
+  url: string,
+  headers: Record<string, string>,
+  maxBytes: number,
+  expected: number | null,
+  timeoutMs = 180_000,
+): Promise<{ ok: true; file: string; size: number; dir: string } | { ok: false; code: string; detail: string }> {
+  const dir = path.join(os.tmpdir(), `vidluno-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
+  mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, "media.mp4");
+  try {
+    const res = await fetch(url, { headers, signal: AbortSignal.timeout(timeoutMs) });
+    if (!res.ok || !res.body) {
+      rmSync(dir, { recursive: true, force: true });
+      return { ok: false, code: `HTTP_${res.status}`, detail: `direct url answered ${res.status}` };
+    }
+    const announced = Number(res.headers.get("content-length") || 0);
+    if (announced && announced > maxBytes) {
+      rmSync(dir, { recursive: true, force: true });
+      return { ok: false, code: "TOO_LARGE", detail: `${announced} bytes` };
+    }
+    await pipeline(Readable.fromWeb(res.body as any), createWriteStream(file));
+    const size = statSync(file).size;
+    if (announced && size !== announced) {
+      rmSync(dir, { recursive: true, force: true });
+      return { ok: false, code: "SHORT_READ", detail: `${size} of ${announced} bytes` };
+    }
+    if (expected && Math.abs(size - expected) > Math.max(64 * 1024, expected * 0.05)) {
+      rmSync(dir, { recursive: true, force: true });
+      return { ok: false, code: "SIZE_MISMATCH", detail: `${size} vs ${expected}` };
+    }
+    if (size > maxBytes) {
+      rmSync(dir, { recursive: true, force: true });
+      return { ok: false, code: "TOO_LARGE", detail: `${size} bytes` };
+    }
+    return finish(dir, file);
+  } catch (err) {
+    rmSync(dir, { recursive: true, force: true });
+    return { ok: false, code: "FETCH_FAILED", detail: String(err).slice(0, 120) };
+  }
 }
 
 export async function downloadToTemp(

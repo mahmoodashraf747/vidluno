@@ -48,6 +48,7 @@ const en = {
     formats: "Available quality",
     download: "Download",
     preparing: "Preparing the file…",
+    preparingNote: "reading the link and the available qualities",
     startOver: "Another link",
     qualityBest: "Best",
     errors: {
@@ -360,6 +361,7 @@ const ar: typeof en = {
     formats: "الجودات المتاحة",
     download: "تنزيل",
     preparing: "بيجهّز الملف…",
+    preparingNote: "بيقرا الرابط والجودات المتاحة",
     startOver: "رابط تاني",
     qualityBest: "الأعلى",
     errors: {

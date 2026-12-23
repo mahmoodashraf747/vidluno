@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DownloadIcon, LinkIcon } from "./Icons";
 import type { Dict, Locale } from "@/lib/i18n";
 
@@ -35,13 +35,41 @@ const fmtDuration = (sec: number | null) => {
   return h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
 };
 
+/** The platform is the one thing we know the instant the link is pasted, so
+ *  the waiting card can name it instead of showing a bare skeleton. */
+function platformOf(link: string): string | null {
+  const l = link.toLowerCase();
+  if (l.includes("tiktok")) return "TikTok";
+  if (l.includes("facebook") || l.includes("fb.watch")) return "Facebook";
+  if (l.includes("instagram")) return "Instagram";
+  if (l.includes("youtube") || l.includes("youtu.be")) return "YouTube";
+  if (l.includes("x.com") || l.includes("twitter")) return "X";
+  if (l.includes("pinterest")) return "Pinterest";
+  if (l.includes("vimeo")) return "Vimeo";
+  if (l.includes("dailymotion")) return "Dailymotion";
+  if (l.includes("reddit")) return "Reddit";
+  return null;
+}
+
 export function Downloader({ dict, locale }: { dict: Dict; locale: Locale }) {
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<ResolveOk | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [downloading, setDownloading] = useState<string | null>(null);
+  const [elapsed, setElapsed] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Something has to move on screen while the extractor works, so the visitor
+  // sees the link being read instead of a blank card.
+  useEffect(() => {
+    if (!busy) {
+      setElapsed(0);
+      return;
+    }
+    const id = window.setInterval(() => setElapsed((n) => n + 1), 1000);
+    return () => window.clearInterval(id);
+  }, [busy]);
 
   const message = (code: string) =>
     (dict.result.errors as Record<string, string>)[code] || dict.result.errors.SERVER_ERROR;
@@ -122,12 +150,18 @@ export function Downloader({ dict, locale }: { dict: Dict; locale: Locale }) {
         )}
 
         {busy && !result && (
-          <div className="glass result-card">
+          <div className="glass result-card" role="status" aria-live="polite">
             <div className="result-media">
               <div className="skeleton result-thumb" />
               <div style={{ flex: 1, display: "grid", gap: 10 }}>
-                <div className="skeleton" style={{ height: 18, width: "70%" }} />
-                <div className="skeleton" style={{ height: 14, width: "40%" }} />
+                <div style={{ fontSize: 15, fontWeight: 600 }}>
+                  {platformOf(url) ? `${platformOf(url)} — ` : ""}
+                  {dict.result.preparing}
+                </div>
+                <div style={{ fontSize: 13.5, color: "var(--muted)" }}>
+                  {elapsed}s · {dict.result.preparingNote}
+                </div>
+                <div className="skeleton" style={{ height: 14, width: "60%" }} />
               </div>
             </div>
             <div className="skeleton" style={{ height: 48 }} />

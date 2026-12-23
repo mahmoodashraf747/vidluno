@@ -25,6 +25,9 @@ export type DownloadPayload = {
   s: string; // yt-dlp format selector
   f: string; // suggested file name
   e: number; // expiry (unix seconds)
+  d?: string; // the platform's own file URL, when the quality is a single file
+  h?: Record<string, string>; // headers that URL needs
+  z?: number; // size the extractor reported, for a sanity check
 };
 
 const b64u = (buf: Buffer) => buf.toString("base64url");
