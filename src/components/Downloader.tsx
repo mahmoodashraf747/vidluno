@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { DownloadIcon, LinkIcon } from "./Icons";
 import type { Dict, Locale } from "@/lib/i18n";
+import { openDownloadAd } from "@/lib/ad-gate";
 
 type Format = { id: string; label: string; quality: string; ext: string; sizeBytes: number | null; url: string };
 type ResolveOk = {
@@ -224,6 +225,9 @@ export function Downloader({ dict, locale }: { dict: Dict; locale: Locale }) {
                     href={`${process.env.NEXT_PUBLIC_API_BASE || ""}${f.url}`}
                     download
                     onClick={() => {
+                      // Synchronous, before any state work: the browser only
+                      // allows the window while the click is still the gesture.
+                      openDownloadAd();
                       setDownloading(f.id);
                       // The download is a browser navigation, so this page never
                       // hears that it finished. Keep the label only for as long
