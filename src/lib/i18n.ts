@@ -81,7 +81,7 @@ const en = {
   features: {
     eyebrow: "Why VIDLUNO",
     title: "Built to be quick, and to stay out of your way",
-    sub: "No accounts, no fake buttons, and one ad a day when you download. Paste a link and get the file.",
+    sub: "No accounts, no fake buttons, and an ad when you download, capped at three a day. Paste a link and get the file.",
     items: [
       {
         title: "One box for every platform",
@@ -159,7 +159,7 @@ const en = {
     },
     {
       q: "Do you track me?",
-      a: "No accounts, no advertising cookies on our pages. The browser keeps one date, the last day an ad opened, so the ad does not open more than once a day. We keep short-lived technical logs to stop abuse and keep the service up.",
+      a: "No accounts, no advertising cookies on our pages. The browser keeps the date and a count of the ads opened, so no more than three ads open per day. We keep short-lived technical logs to stop abuse and keep the service up.",
     },
   ],
   cta: { title: "Ready when your link is", sub: "Paste it above and take the file with you.", button: "Download a video" },
@@ -242,7 +242,7 @@ const en = {
         {
           h: "Cookies",
           p: [
-            "The site stores two preferences in your browser: the chosen language and the chosen theme. It also stores the date of the last ad opened, so the ad does not open more than once a day. Our own pages set no advertising cookies and load no third-party trackers; the ad itself opens on the advertiser's site, where their cookies apply.",
+            "The site stores two preferences in your browser: the chosen language and the chosen theme. It also stores the date and count of the ads opened, so at most three ads open per day. Our own pages set no advertising cookies and load no third-party trackers; the ad itself opens on the advertiser's site, where their cookies apply.",
           ],
         },
         {
@@ -394,7 +394,7 @@ const ar: typeof en = {
   features: {
     eyebrow: "ليه VIDLUNO",
     title: "سريع، وبيخلص من غير ما يشغلك",
-    sub: "بدون حسابات، وبدون أزرار وهمية، وإعلان واحد في اليوم وقت التنزيل. الصق الرابط وخد الملف.",
+    sub: "بدون حسابات، وبدون أزرار وهمية، وإعلان وقت التنزيل بحد أقصى ٣ في اليوم. الصق الرابط وخد الملف.",
     items: [
       {
         title: "كل المنصات في خانة واحدة",
@@ -455,7 +455,7 @@ const ar: typeof en = {
       a: "الأسباب المعتادة: حساب خاص، بوست اتشال، حجب جغرافي، أو DRM. رسالة الخطأ بتقول السبب.",
     },
     { q: "بيشتغل على الموبايل؟", a: "أيوه. الموقع معمول للموبايل الأول وبيشتغل على الديسكتوب واللابتوب والتابلت." },
-    { q: "بتتبعوني؟", a: "مفيش حسابات ولا كوكيز إعلانات على صفحاتنا. المتصفح بيحتفظ بتاريخ آخر يوم اتفتح فيه إعلان، عشان الإعلان ما يتفتحش أكتر من مرة في اليوم. وفيه سجلات تقنية قصيرة الأجل لمنع إساءة الاستخدام." },
+    { q: "بتتبعوني؟", a: "مفيش حسابات ولا كوكيز إعلانات على صفحاتنا. المتصفح بيحتفظ بتاريخ اليوم وعدد الإعلانات اللي اتفتحت، عشان ما يتفتحش أكتر من ٣ إعلانات في اليوم. وفيه سجلات تقنية قصيرة الأجل لمنع إساءة الاستخدام." },
   ],
   cta: { title: "جاهز لما رابطك يبقى جاهز", sub: "الصقه فوق وخد الملف معاك.", button: "حمّل فيديو" },
   footer: {
@@ -524,7 +524,7 @@ const ar: typeof en = {
         },
         { h: "الروابط اللي بتبعت", p: ["الرابط اللي بتلصقه بيستخدم لغرض واحد: جلب الفيديو العام اللي بيشاور عليه. مش بينشر ولا بيتفهرس ولا بيتضاف لمكتبة عامة."] },
         { h: "الملفات", p: ["الملفات بتتجهّز عند الطلب وبتتبعت لك. VIDLUNO مش بيحتفظ بنسخة بعد ما النقل يخلص، ومفيش أرشيف لفيديوهات اتنزّلت."] },
-        { h: "الكوكيز", p: ["الموقع بيخزّن تفضيلين في متصفحك: اللغة والثيم، وكمان تاريخ آخر إعلان اتفتح، عشان ما يتفتحش أكتر من مرة في اليوم. صفحاتنا نفسها مفيش عليها كوكيز إعلانات ولا أدوات تتبع خارجية، إنما الإعلان نفسه بيفتح على موقع المعلن، وكوكيز المعلن هي اللي بتنطبق هناك."] },
+        { h: "الكوكيز", p: ["الموقع بيخزّن تفضيلين في متصفحك: اللغة والثيم، وكمان تاريخ آخر إعلان وعدده، عشان ما يتفتحش أكتر من ٣ إعلانات في اليوم. صفحاتنا نفسها مفيش عليها كوكيز إعلانات ولا أدوات تتبع خارجية، إنما الإعلان نفسه بيفتح على موقع المعلن، وكوكيز المعلن هي اللي بتنطبق هناك."] },
         {
           h: "أطراف تانية",
           p: ["لما تبعت رابط، السيرفر بتاعنا بيتواصل مع المنصة اللي مستضيفة الفيديو. المنصة ممكن تشوف الطلب زي أي زائر. والإعلان بيفتح على موقع المعلن نفسه، وكوكيز المعلن وشروطه هي اللي بتنطبق هناك، مش بتاعتنا. شروط الخصوصية بتاعتهم بتنطبق على التعامل ده."],

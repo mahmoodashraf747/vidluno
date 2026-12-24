@@ -4,7 +4,6 @@ import { Inter, Space_Grotesk, Cairo } from "next/font/google";
 import "../globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { AdPopunder } from "@/components/AdPopunder";
 import { getDict, isLocale, locales } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
@@ -62,7 +61,6 @@ export default async function LocaleLayout({
         </div>
         <Nav locale={lang} dict={dict} />
         <main>{children}</main>
-        <AdPopunder />
         <Footer dict={dict} locale={lang} />
       </body>
     </html>
