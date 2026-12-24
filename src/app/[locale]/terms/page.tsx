@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getDict, isLocale, defaultLocale } from "@/lib/i18n";
 import { alternatesFor, socialFor } from "@/lib/seo";
+import { MonetagZone } from "@/components/MonetagZone";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -42,6 +43,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
           </div>
         </div>
       </section>
+      <MonetagZone zone="12560709" />
     </>
   );
 }

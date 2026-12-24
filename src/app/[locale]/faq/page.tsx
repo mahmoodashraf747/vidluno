@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { FaqList } from "@/components/FaqList";
 import { getDict, isLocale, defaultLocale } from "@/lib/i18n";
 import { alternatesFor, socialFor } from "@/lib/seo";
+import { MonetagZone } from "@/components/MonetagZone";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -45,6 +46,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
         </div>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <MonetagZone zone="12560709" />
     </>
   );
 }

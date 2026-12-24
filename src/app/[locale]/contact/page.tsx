@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { site } from "@/lib/site";
 import { getDict, isLocale, defaultLocale } from "@/lib/i18n";
 import { alternatesFor, socialFor } from "@/lib/seo";
+import { MonetagZone } from "@/components/MonetagZone";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -40,6 +41,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           )}
         </div>
       </section>
+      <MonetagZone zone="12560688" />
     </>
   );
 }
