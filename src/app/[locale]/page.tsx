@@ -8,6 +8,7 @@ import { Reveal } from "@/components/Reveal";
 import { BoltIcon, ShieldIcon, LayersIcon, GlobeIcon, PhoneIcon, SparkIcon, ArrowIcon } from "@/components/Icons";
 import { getDict, isLocale, defaultLocale } from "@/lib/i18n";
 import { alternatesFor, socialFor } from "@/lib/seo";
+import { MonetagZone } from "@/components/MonetagZone";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -149,6 +150,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </Reveal>
         </div>
       </section>
+      <MonetagZone zone="12560688" />
     </>
   );
 }

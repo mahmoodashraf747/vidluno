@@ -6,6 +6,7 @@ import { CheckIcon } from "@/components/Icons";
 import { PLATFORMS } from "@/lib/platforms";
 import { getDict, isLocale, defaultLocale } from "@/lib/i18n";
 import { alternatesFor, socialFor } from "@/lib/seo";
+import { MonetagZone } from "@/components/MonetagZone";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -80,6 +81,7 @@ export default async function PlatformsPage({ params }: { params: Promise<{ loca
           </Reveal>
         </div>
       </section>
+      <MonetagZone zone="12560712" />
     </>
   );
 }
