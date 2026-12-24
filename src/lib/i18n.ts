@@ -97,7 +97,7 @@ const en = {
       },
       {
         title: "Nothing kept on our side",
-        body: "The file is streamed to you as it is prepared. We do not build a library of other people's videos.",
+        body: "The file is prepared in full, then sent to you. We do not build a library of other people's videos.",
       },
       {
         title: "Public videos only",
@@ -242,7 +242,7 @@ const en = {
         {
           h: "Cookies",
           p: [
-            "The site stores two preferences in your browser: the chosen language and the chosen theme. There are no advertising cookies and no third-party trackers.",
+            "The site stores two preferences in your browser: the chosen language and the chosen theme. It also stores the date of the last ad opened, so the ad does not open more than once a day. There are no advertising cookies and no third-party trackers.",
           ],
         },
         {
@@ -407,7 +407,7 @@ const ar: typeof en = {
       },
       {
         title: "مفيش نسخ عندنا",
-        body: "الملف بيتبعت لك أثناء تجهيزه، ومش بنخزّن مكتبة من فيديوهات الناس.",
+        body: "الملف بيتجهّز كامل وبعدين بيتبعتلك، ومش بنخزّن مكتبة من فيديوهات الناس.",
       },
       {
         title: "فيديوهات عامة فقط",
@@ -524,7 +524,7 @@ const ar: typeof en = {
         },
         { h: "الروابط اللي بتبعت", p: ["الرابط اللي بتلصقه بيستخدم لغرض واحد: جلب الفيديو العام اللي بيشاور عليه. مش بينشر ولا بيتفهرس ولا بيتضاف لمكتبة عامة."] },
         { h: "الملفات", p: ["الملفات بتتجهّز عند الطلب وبتتبعت لك. VIDLUNO مش بيحتفظ بنسخة بعد ما النقل يخلص، ومفيش أرشيف لفيديوهات اتنزّلت."] },
-        { h: "الكوكيز", p: ["الموقع بيخزّن تفضيلين في متصفحك: اللغة والثيم. مفيش كوكيز إعلانات ولا أدوات تتبع خارجية."] },
+        { h: "الكوكيز", p: ["الموقع بيخزّن تفضيلين في متصفحك: اللغة والثيم، وكمان تاريخ آخر إعلان اتفتح، عشان ما يتفتحش أكتر من مرة في اليوم. مفيش كوكيز إعلانات ولا أدوات تتبع خارجية."] },
         {
           h: "أطراف تانية",
           p: ["لما تبعت رابط، السيرفر بتاعنا بيتواصل مع المنصة اللي مستضيفة الفيديو. المنصة ممكن تشوف الطلب زي أي زائر. شروط الخصوصية بتاعتهم بتنطبق على التعامل ده."],
