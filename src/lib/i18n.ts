@@ -116,7 +116,7 @@ const en = {
     steps: [
       { title: "Paste the link", body: "Copy the video URL from the platform's share button and drop it in the field." },
       { title: "We read the public video", body: "VIDLUNO identifies the platform, checks the link and lists the qualities the source publishes." },
-      { title: "Choose and download", body: "Pick a quality and the file streams straight to your device." },
+      { title: "Choose and download", body: "Pick a quality and the file goes straight to your device." },
     ],
   },
   faqPreview: { eyebrow: "FAQ", title: "Questions people ask first", sub: "The short answers. The full list is on the FAQ page.", more: "Read all questions" },
@@ -147,7 +147,7 @@ const en = {
     },
     {
       q: "Do you keep the files?",
-      a: "No. Files are prepared on request and streamed to you, then removed from the server.",
+      a: "No. Files are prepared in full on request and sent to you, then removed from the server.",
     },
     {
       q: "Why did my link fail?",
@@ -180,7 +180,7 @@ const en = {
         "Public videos only. No logins, no cookies from an account, no private posts.",
         "No DRM. Protected streams are refused, not broken.",
         "No paywalls. Paid or members-only content returns an error.",
-        "Nothing is stored. Files are prepared and streamed on request.",
+        "Nothing is stored. Files are prepared in full and sent on request.",
       ],
       tablePlatform: "Platform",
       tableState: "State",
@@ -192,7 +192,7 @@ const en = {
       blocks: [
         {
           h: "What it does",
-          p: "You paste a public video link from one of the supported platforms. VIDLUNO identifies the platform, reads the video's public metadata, lists the qualities the source publishes, and streams the file you choose straight to your device.",
+          p: "You paste a public video link from one of the supported platforms. VIDLUNO identifies the platform, reads the video's public metadata, lists the qualities the source publishes, and sends the file you choose straight to your device.",
         },
         {
           h: "What it refuses",
@@ -236,7 +236,7 @@ const en = {
         {
           h: "Files",
           p: [
-            "Files are prepared on request and streamed to you. VIDLUNO does not keep a copy after the transfer ends, and there is no archive of downloaded videos.",
+            "Files are prepared in full on request and sent to you. VIDLUNO does not keep a copy after the transfer ends, and there is no archive of downloaded videos.",
           ],
         },
         {
