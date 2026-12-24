@@ -27,10 +27,6 @@ export function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  // Hidden ad-wiring test page: served as-is at /adtest, never redirected to a
-  // locale and never linked from the site.
-  if (pathname === "/adtest") return NextResponse.next();
-
   if (PUBLIC_FILE.test(pathname)) {
     if (PUBLIC_ASSETS.has(pathname)) return NextResponse.next();
     return new NextResponse("Not found", {
