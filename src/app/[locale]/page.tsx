@@ -9,6 +9,7 @@ import { BoltIcon, ShieldIcon, LayersIcon, GlobeIcon, PhoneIcon, SparkIcon, Arro
 import { getDict, isLocale, defaultLocale } from "@/lib/i18n";
 import { alternatesFor, socialFor } from "@/lib/seo";
 import { MonetagZone } from "@/components/MonetagZone";
+import { AdcashBanner } from "@/components/AdcashBanner";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -31,6 +32,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
+      <div className="wrap">
+        <AdcashBanner zoneId="12596262" width={728} height={90} />
+      </div>
+
       <section className="hero">
         <div className="wrap hero-inner">
           <div>
@@ -97,6 +102,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </div>
       </section>
+
+      <div className="wrap">
+        <AdcashBanner zoneId="12596270" width={300} height={250} />
+      </div>
 
       <section className="section" id="how">
         <div className="wrap">

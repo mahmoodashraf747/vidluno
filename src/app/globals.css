@@ -645,3 +645,10 @@ button, input { font: inherit; }
   .platform-grid { grid-template-columns: 1fr; }
   .badge { font-size: 11.5px; }
 }
+
+/* Adcash slots: collapsed until something is actually drawn, so an unfilled
+   slot leaves no gap and moves nothing. */
+.adslot { height: 0; overflow: hidden; margin: 0; }
+.adslot-on { height: auto; overflow: visible; display: flex; justify-content: center; padding: 18px 0; }
+.adslot-inner { width: 100%; max-width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.adslot-mount { width: 100%; height: 100%; }

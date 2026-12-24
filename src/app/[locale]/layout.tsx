@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk, Cairo } from "next/font/google";
 import "../globals.css";
@@ -54,6 +55,7 @@ export default async function LocaleLayout({
         <meta name="theme-color" content="#050409" />
         <meta name="monetag" content="30f49cb04801af3b10bcdd6f3f0ea002" />
         <meta name="clckd" content="b9a71af8b9f756b2268d836f6e696403" />
+        <Script id="aclib" src="https://acscdn.com/script/aclib.js" strategy="beforeInteractive" />
       </head>
       <body>
         <div className="bg-layers" aria-hidden="true">

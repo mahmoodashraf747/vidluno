@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { DownloadIcon, LinkIcon } from "./Icons";
 import type { Dict, Locale } from "@/lib/i18n";
 import { openDownloadAd } from "@/lib/ad-gate";
+import { AdcashBanner } from "./AdcashBanner";
 
 type Format = { id: string; label: string; quality: string; ext: string; sizeBytes: number | null; url: string };
 type ResolveOk = {
@@ -216,6 +217,8 @@ export function Downloader({ dict, locale }: { dict: Dict; locale: Locale }) {
                 </div>
               </div>
             </div>
+
+            <AdcashBanner zoneId="12596278" width={300} height={100} />
 
             <div className="formats">
               {result.formats.map((f) => (
