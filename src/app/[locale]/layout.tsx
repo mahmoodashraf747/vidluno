@@ -53,6 +53,7 @@ export default async function LocaleLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <meta name="theme-color" content="#050409" />
+        <meta name="monetag" content="30f49cb04801af3b10bcdd6f3f0ea002" />
       </head>
       <body>
         <div className="bg-layers" aria-hidden="true">
