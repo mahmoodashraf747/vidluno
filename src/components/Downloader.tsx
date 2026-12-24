@@ -92,6 +92,9 @@ export function Downloader({ dict, locale }: { dict: Dict; locale: Locale }) {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!url.trim() || busy) return;
+    // Synchronous, before any await: the resolve is the first half of a
+    // download, so it opens the same capped ad tab the file button does.
+    openDownloadAd();
     setBusy(true);
     setError(null);
     setResult(null);
