@@ -81,7 +81,7 @@ const en = {
   features: {
     eyebrow: "Why VIDLUNO",
     title: "Built to be quick, and to stay out of your way",
-    sub: "No accounts, no queues of ads, no fake buttons. Paste a link and get the file.",
+    sub: "No accounts, no fake buttons, and one ad a day when you download. Paste a link and get the file.",
     items: [
       {
         title: "One box for every platform",
@@ -394,7 +394,7 @@ const ar: typeof en = {
   features: {
     eyebrow: "ليه VIDLUNO",
     title: "سريع، وبيخلص من غير ما يشغلك",
-    sub: "بدون حسابات، بدون طوابير إعلانات، وبدون أزرار وهمية. الصق الرابط وخد الملف.",
+    sub: "بدون حسابات، وبدون أزرار وهمية، وإعلان واحد في اليوم وقت التنزيل. الصق الرابط وخد الملف.",
     items: [
       {
         title: "كل المنصات في خانة واحدة",
