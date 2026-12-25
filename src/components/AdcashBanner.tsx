@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
  *  The wrapper starts collapsed, so a slot with no ad leaves no empty box and
  *  moves nothing. The inner mount keeps the zone's real size, which is what
  *  Adcash measures when it draws, and the wrapper only opens once something
- *  with height actually landed in it. If nothing is drawn within three
+ *  with height actually landed in it. If nothing is drawn within eight
  *  seconds, it stays collapsed for good: no gap, no shift, no broken layout.
  */
 export function AdcashBanner({
@@ -39,7 +39,7 @@ export function AdcashBanner({
           return;
         }
       }
-      if (Date.now() - startedAt < 3000) timer = window.setTimeout(watch, 200);
+      if (Date.now() - startedAt < 8000) timer = window.setTimeout(watch, 200);
     };
 
     const run = () => {
@@ -54,7 +54,7 @@ export function AdcashBanner({
         watch();
         return;
       }
-      if (Date.now() - startedAt < 3000) {
+      if (Date.now() - startedAt < 8000) {
         timer = window.setTimeout(run, 150);
         return;
       }
