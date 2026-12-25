@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, locales } from "@/lib/i18n";
 
-const PUBLIC_FILE = /\.(?:png|jpg|jpeg|svg|ico|webp|txt|xml|json|webmanifest|woff2?)$/i;
+const PUBLIC_FILE = /\.(?:png|jpg|jpeg|svg|ico|webp|txt|xml|json|webmanifest|html?|woff2?)$/i;
 
 /** Files that really exist under public/. Anything else that looks like a file
  *  is a 404, never the homepage: a sharing crawler that asks for a missing image
@@ -15,6 +15,7 @@ const PUBLIC_ASSETS = new Set([
   // Site-verification files are served exactly as written; anything else that
   // looks like a file is still a 404 rather than the homepage.
   "/f1d897eda0fe646c4bd5.txt",
+  "/googlebd948258c6f9c320.html",
 ]);
 
 export function middleware(req: NextRequest) {
