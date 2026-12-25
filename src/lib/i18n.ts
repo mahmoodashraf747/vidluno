@@ -9,19 +9,19 @@ export function isLocale(value: string): value is Locale {
 const en = {
   meta: {
     home: {
-      title: "VIDLUNO — Download Videos Easily and Quickly",
+      title: "Vidkano — Download Videos Easily and Quickly",
       description:
         "Paste a link from TikTok, Facebook, X, Instagram or Pinterest and download the public video in original quality. No account, no app.",
     },
     platforms: {
-      title: "Platform status — VIDLUNO",
-      description: "The platforms VIDLUNO knows, what works on each one today, and the rules we follow.",
+      title: "Platform status — Vidkano",
+      description: "The platforms Vidkano knows, what works on each one today, and the rules we follow.",
     },
-    about: { title: "About VIDLUNO", description: "Who builds VIDLUNO and the principles it runs on." },
-    contact: { title: "Contact VIDLUNO", description: "Report a broken link, ask a question, or send feedback." },
-    faq: { title: "FAQ — VIDLUNO", description: "Answers about supported platforms, quality, privacy and copyright." },
-    privacy: { title: "Privacy Policy — VIDLUNO", description: "What VIDLUNO does and does not collect." },
-    terms: { title: "Terms of Service — VIDLUNO", description: "The rules for using VIDLUNO." },
+    about: { title: "About Vidkano", description: "Who builds Vidkano and the principles it runs on." },
+    contact: { title: "Contact Vidkano", description: "Report a broken link, ask a question, or send feedback." },
+    faq: { title: "FAQ — Vidkano", description: "Answers about supported platforms, quality, privacy and copyright." },
+    privacy: { title: "Privacy Policy — Vidkano", description: "What Vidkano does and does not collect." },
+    terms: { title: "Terms of Service — Vidkano", description: "The rules for using Vidkano." },
   },
   nav: {
     home: "Home",
@@ -36,7 +36,7 @@ const en = {
     eyebrow: "Every platform · One input",
     titleLead: "Download Videos",
     titleAccent: "Easily and Quickly",
-    sub: "Paste a link from TikTok, Facebook, X, Instagram or Pinterest. VIDLUNO finds the public video and hands you the file — no account, no app, no clutter.",
+    sub: "Paste a link from TikTok, Facebook, X, Instagram or Pinterest. Vidkano finds the public video and hands you the file — no account, no app, no clutter.",
     placeholder: "Paste a video link…",
     button: "Download",
     buttonBusy: "Reading the link…",
@@ -54,8 +54,8 @@ const en = {
     errors: {
       INVALID_URL: "That does not look like a link. Paste the full video URL.",
       UNSUPPORTED_PLATFORM: "That site is not supported. Supported: TikTok, Facebook, X, Instagram and Pinterest.",
-      PLATFORM_UNAVAILABLE: "That platform is not supported on VIDLUNO right now. Supported: TikTok, Facebook, X, Instagram and Pinterest.",
-      PRIVATE_OR_LOGIN: "This video needs a logged-in session. VIDLUNO only reads public videos.",
+      PLATFORM_UNAVAILABLE: "That platform is not supported on Vidkano right now. Supported: TikTok, Facebook, X, Instagram and Pinterest.",
+      PRIVATE_OR_LOGIN: "This video needs a logged-in session. Vidkano only reads public videos.",
       GEO_BLOCKED: "The platform blocks this video in our region.",
       PROTECTED: "This video is DRM protected, so it cannot be downloaded.",
       UNAVAILABLE: "The video was removed or is not public.",
@@ -67,19 +67,19 @@ const en = {
       RATE_LIMITED: "Too many requests. Give it a minute.",
       TOO_LARGE: "That file is larger than the limit for this deployment.",
       SERVER_ERROR: "Something broke on our side. Try again.",
-      NETWORK: "Could not reach VIDLUNO. Check your connection and try again.",
+      NETWORK: "Could not reach Vidkano. Check your connection and try again.",
     },
   },
   platforms: {
     eyebrow: "Platforms",
     title: "Every platform, one input",
-    sub: "Every card below is a platform VIDLUNO knows. The badge shows the state of its integration on this deployment.",
+    sub: "Every card below is a platform Vidkano knows. The badge shows the state of its integration on this deployment.",
     live: "Working",
     testing: "Testing",
     cta: "See what works on each",
   },
   features: {
-    eyebrow: "Why VIDLUNO",
+    eyebrow: "Why Vidkano",
     title: "Built to be quick, and to stay out of your way",
     sub: "No accounts, no fake buttons, and an ad when you download, capped at three a day. Paste a link and get the file.",
     items: [
@@ -101,7 +101,7 @@ const en = {
       },
       {
         title: "Public videos only",
-        body: "If a link needs a session, a purchase or a DRM key, VIDLUNO refuses it instead of working around it.",
+        body: "If a link needs a session, a purchase or a DRM key, Vidkano refuses it instead of working around it.",
       },
       {
         title: "Ready for the apps",
@@ -115,14 +115,14 @@ const en = {
     sub: "The whole flow lives on the homepage.",
     steps: [
       { title: "Paste the link", body: "Copy the video URL from the platform's share button and drop it in the field." },
-      { title: "We read the public video", body: "VIDLUNO identifies the platform, checks the link and lists the qualities the source publishes." },
+      { title: "We read the public video", body: "Vidkano identifies the platform, checks the link and lists the qualities the source publishes." },
       { title: "Choose and download", body: "Pick a quality and the file goes straight to your device." },
     ],
   },
   faqPreview: { eyebrow: "FAQ", title: "Questions people ask first", sub: "The short answers. The full list is on the FAQ page.", more: "Read all questions" },
   faqItems: [
     {
-      q: "Is VIDLUNO free?",
+      q: "Is Vidkano free?",
       a: "Yes. There is no account, no subscription and no paywall on the download itself.",
     },
     {
@@ -135,7 +135,7 @@ const en = {
     },
     {
       q: "What quality do I get?",
-      a: "The highest public stream the platform publishes, up to the resolutions listed for that link. VIDLUNO never upscales or re-encodes.",
+      a: "The highest public stream the platform publishes, up to the resolutions listed for that link. Vidkano never upscales or re-encodes.",
     },
     {
       q: "Can I download a private or paid video?",
@@ -143,7 +143,7 @@ const en = {
     },
     {
       q: "Is downloading videos legal?",
-      a: "It depends on the video and where you live. Download only content you own, that is licensed for reuse, or that the rights holder allows you to save. VIDLUNO does not host any video and does not grant you rights to one.",
+      a: "It depends on the video and where you live. Download only content you own, that is licensed for reuse, or that the rights holder allows you to save. Vidkano does not host any video and does not grant you rights to one.",
     },
     {
       q: "Do you keep the files?",
@@ -164,17 +164,17 @@ const en = {
   ],
   cta: { title: "Ready when your link is", sub: "Paste it above and take the file with you.", button: "Download a video" },
   footer: {
-    about: "VIDLUNO turns a public video link into a file. Built for speed, designed to stay out of the way.",
+    about: "Vidkano turns a public video link into a file. Built for speed, designed to stay out of the way.",
     product: "Product",
     company: "Company",
     legal: "Legal",
     rights: "All rights reserved.",
-    note: "VIDLUNO does not host videos and does not grant rights to any content.",
+    note: "Vidkano does not host videos and does not grant rights to any content.",
   },
   pages: {
     platforms: {
       title: "What works, platform by platform",
-      sub: "Every card below is a platform VIDLUNO knows. The badge tells you the state of that integration on this deployment.",
+      sub: "Every card below is a platform Vidkano knows. The badge tells you the state of that integration on this deployment.",
       rulesTitle: "The rules we hold to",
       rules: [
         "Public videos only. No logins, no cookies from an account, no private posts.",
@@ -188,11 +188,11 @@ const en = {
     },
     about: {
       title: "A downloader that does one thing well",
-      intro: "VIDLUNO exists because the usual downloader sites are a wall of ads, fake buttons and five-step redirects. Ours is one field, one result, one file.",
+      intro: "Vidkano exists because the usual downloader sites are a wall of ads, fake buttons and five-step redirects. Ours is one field, one result, one file.",
       blocks: [
         {
           h: "What it does",
-          p: "You paste a public video link from one of the supported platforms. VIDLUNO identifies the platform, reads the video's public metadata, lists the qualities the source publishes, and sends the file you choose straight to your device.",
+          p: "You paste a public video link from one of the supported platforms. Vidkano identifies the platform, reads the video's public metadata, lists the qualities the source publishes, and sends the file you choose straight to your device.",
         },
         {
           h: "What it refuses",
@@ -216,7 +216,7 @@ const en = {
       opened: "Your mail app should be open with the message ready.",
       direct: "Or write to",
     },
-    faq: { title: "Frequently asked questions", sub: "Short, direct answers about how VIDLUNO behaves." },
+    faq: { title: "Frequently asked questions", sub: "Short, direct answers about how Vidkano behaves." },
     privacy: {
       title: "Privacy Policy",
       updated: "Last updated: 23 December 2026",
@@ -224,7 +224,7 @@ const en = {
         {
           h: "What we collect",
           p: [
-            "VIDLUNO does not have accounts, so there is no profile, no email list and no password to protect. We keep short-lived technical logs — the request time, the platform a link belongs to, and a coarse IP-based counter used for rate limiting and abuse prevention. Those logs are kept for a short period and are not used for advertising or profiling.",
+            "Vidkano does not have accounts, so there is no profile, no email list and no password to protect. We keep short-lived technical logs — the request time, the platform a link belongs to, and a coarse IP-based counter used for rate limiting and abuse prevention. Those logs are kept for a short period and are not used for advertising or profiling.",
           ],
         },
         {
@@ -236,7 +236,7 @@ const en = {
         {
           h: "Files",
           p: [
-            "Files are prepared in full on request and sent to you. VIDLUNO does not keep a copy after the transfer ends, and there is no archive of downloaded videos.",
+            "Files are prepared in full on request and sent to you. Vidkano does not keep a copy after the transfer ends, and there is no archive of downloaded videos.",
           ],
         },
         {
@@ -270,13 +270,13 @@ const en = {
         {
           h: "The service",
           p: [
-            "VIDLUNO helps you save a public video from a supported platform to your own device. The service is provided as-is, free of charge, and may change or stop at any time.",
+            "Vidkano helps you save a public video from a supported platform to your own device. The service is provided as-is, free of charge, and may change or stop at any time.",
           ],
         },
         {
           h: "Acceptable use",
           p: [
-            "You may use VIDLUNO for personal, lawful purposes. You may not use it to infringe copyright, to harass anyone, to redistribute content you do not own, to build a competing database of videos, or to overload the service with automated traffic.",
+            "You may use Vidkano for personal, lawful purposes. You may not use it to infringe copyright, to harass anyone, to redistribute content you do not own, to build a competing database of videos, or to overload the service with automated traffic.",
           ],
         },
         {
@@ -288,13 +288,13 @@ const en = {
         {
           h: "Protected content",
           p: [
-            "VIDLUNO does not bypass logins, paywalls, private accounts or DRM. Requests for such content fail by design.",
+            "Vidkano does not bypass logins, paywalls, private accounts or DRM. Requests for such content fail by design.",
           ],
         },
         {
           h: "Platform terms",
           p: [
-            "The platforms VIDLUNO reads have their own terms of use. Using a third-party tool to save their video may conflict with those terms, and that is your decision and your responsibility.",
+            "The platforms Vidkano reads have their own terms of use. Using a third-party tool to save their video may conflict with those terms, and that is your decision and your responsibility.",
           ],
         },
         {
@@ -306,7 +306,7 @@ const en = {
         {
           h: "Liability",
           p: [
-            "The service is provided without warranties. To the extent the law allows, VIDLUNO is not liable for any loss arising from its use, including lost data or a broken download.",
+            "The service is provided without warranties. To the extent the law allows, Vidkano is not liable for any loss arising from its use, including lost data or a broken download.",
           ],
         },
         {
@@ -322,19 +322,19 @@ const en = {
 const ar: typeof en = {
   meta: {
     home: {
-      title: "VIDLUNO — حمّل الفيديوهات بسهولة وسرعة",
+      title: "Vidkano — حمّل الفيديوهات بسهولة وسرعة",
       description:
         "الصق رابط من تيك توك أو فيسبوك أو X أو إنستجرام أو بينترست، ونزّل الفيديو العام بجودته الأصلية. بدون حساب وبدون تطبيق.",
     },
     platforms: {
-      title: "حالة المنصات — VIDLUNO",
-      description: "المنصات التي يعرفها VIDLUNO، وما يعمل على كل واحدة اليوم، والضوابط التي نلتزم بها.",
+      title: "حالة المنصات — Vidkano",
+      description: "المنصات التي يعرفها Vidkano، وما يعمل على كل واحدة اليوم، والضوابط التي نلتزم بها.",
     },
-    about: { title: "عن VIDLUNO", description: "من يبني VIDLUNO وعلى أي مبادئ يعمل." },
-    contact: { title: "تواصل مع VIDLUNO", description: "بلّغ عن رابط لا يعمل، أو اسأل، أو ابعت ملاحظة." },
-    faq: { title: "الأسئلة الشائعة — VIDLUNO", description: "أجوبة عن المنصات والجودة والخصوصية وحقوق النشر." },
-    privacy: { title: "سياسة الخصوصية — VIDLUNO", description: "ما يجمعه VIDLUNO وما لا يجمعه." },
-    terms: { title: "شروط الاستخدام — VIDLUNO", description: "قواعد استخدام VIDLUNO." },
+    about: { title: "عن Vidkano", description: "من يبني Vidkano وعلى أي مبادئ يعمل." },
+    contact: { title: "تواصل مع Vidkano", description: "بلّغ عن رابط لا يعمل، أو اسأل، أو ابعت ملاحظة." },
+    faq: { title: "الأسئلة الشائعة — Vidkano", description: "أجوبة عن المنصات والجودة والخصوصية وحقوق النشر." },
+    privacy: { title: "سياسة الخصوصية — Vidkano", description: "ما يجمعه Vidkano وما لا يجمعه." },
+    terms: { title: "شروط الاستخدام — Vidkano", description: "قواعد استخدام Vidkano." },
   },
   nav: {
     home: "الرئيسية",
@@ -349,7 +349,7 @@ const ar: typeof en = {
     eyebrow: "كل المنصات · خانة واحدة",
     titleLead: "حمّل الفيديوهات",
     titleAccent: "بسهولة وسرعة",
-    sub: "الصق رابط من تيك توك أو فيسبوك أو X أو إنستجرام أو بينترست. VIDLUNO يجيب الفيديو العام ويسلّمك الملف — بدون حساب، بدون تطبيق، وبدون زحمة.",
+    sub: "الصق رابط من تيك توك أو فيسبوك أو X أو إنستجرام أو بينترست. Vidkano يجيب الفيديو العام ويسلّمك الملف — بدون حساب، بدون تطبيق، وبدون زحمة.",
     placeholder: "الصق رابط الفيديو…",
     button: "تحميل",
     buttonBusy: "بيقرأ الرابط…",
@@ -367,8 +367,8 @@ const ar: typeof en = {
     errors: {
       INVALID_URL: "ده مش رابط. الصق رابط الفيديو كامل.",
       UNSUPPORTED_PLATFORM: "الموقع ده مش مدعوم. المدعوم: تيك توك، فيسبوك، X، إنستجرام، وبينترست.",
-      PLATFORM_UNAVAILABLE: "المنصة دي مش مدعومة على VIDLUNO دلوقتي. المنصات المدعومة: تيك توك، فيسبوك، X، إنستجرام، وبينترست.",
-      PRIVATE_OR_LOGIN: "الفيديو ده محتاج تسجيل دخول. VIDLUNO بيقرأ الفيديوهات العامة فقط.",
+      PLATFORM_UNAVAILABLE: "المنصة دي مش مدعومة على Vidkano دلوقتي. المنصات المدعومة: تيك توك، فيسبوك، X، إنستجرام، وبينترست.",
+      PRIVATE_OR_LOGIN: "الفيديو ده محتاج تسجيل دخول. Vidkano بيقرأ الفيديوهات العامة فقط.",
       GEO_BLOCKED: "المنصة حاجبة الفيديو ده في منطقتنا.",
       PROTECTED: "الفيديو ده محمي بـ DRM، فمينفعش يتنزّل.",
       UNAVAILABLE: "الفيديو اتشال أو مش عام.",
@@ -380,19 +380,19 @@ const ar: typeof en = {
       RATE_LIMITED: "طلبات كتير. استنى دقيقة.",
       TOO_LARGE: "الملف أكبر من الحد المسموح على النسخة دي.",
       SERVER_ERROR: "حصلت مشكلة عندنا. جرّب تاني.",
-      NETWORK: "مش قادر أوصل لـ VIDLUNO. اتأكد من النت وجرّب تاني.",
+      NETWORK: "مش قادر أوصل لـ Vidkano. اتأكد من النت وجرّب تاني.",
     },
   },
   platforms: {
     eyebrow: "المنصات",
     title: "كل المنصات بخانة واحدة",
-    sub: "كل كارت هنا منصة VIDLUNO عارفها. العلامة بتوضح حالة التكامل على النسخة المنشورة.",
+    sub: "كل كارت هنا منصة Vidkano عارفها. العلامة بتوضح حالة التكامل على النسخة المنشورة.",
     live: "شغّال",
     testing: "تحت التجربة",
     cta: "شوف اللي بيعمل إيه في كل منصة",
   },
   features: {
-    eyebrow: "ليه VIDLUNO",
+    eyebrow: "ليه Vidkano",
     title: "سريع، وبيخلص من غير ما يشغلك",
     sub: "بدون حسابات، وبدون أزرار وهمية، وإعلان وقت التنزيل بحد أقصى ٣ في اليوم. الصق الرابط وخد الملف.",
     items: [
@@ -425,13 +425,13 @@ const ar: typeof en = {
     sub: "كل العملية في الصفحة الرئيسية.",
     steps: [
       { title: "الصق الرابط", body: "انسخ رابط الفيديو من زر المشاركة في المنصة وحطه في الخانة." },
-      { title: "بنقرأ الفيديو العام", body: "VIDLUNO بيتعرّف على المنصة، بيتأكد من الرابط، وبيعرض الجودات المنشورة." },
+      { title: "بنقرأ الفيديو العام", body: "Vidkano بيتعرّف على المنصة، بيتأكد من الرابط، وبيعرض الجودات المنشورة." },
       { title: "اختار ونزّل", body: "اختار الجودة والملف يوصلك على جهازك." },
     ],
   },
   faqPreview: { eyebrow: "الأسئلة", title: "أسئلة بتتكرر", sub: "إجابات قصيرة، والقائمة الكاملة في صفحة الأسئلة.", more: "اقرأ كل الأسئلة" },
   faqItems: [
-    { q: "هل VIDLUNO مجاني؟", a: "أيوه. مفيش حساب ولا اشتراك ولا دفع على التحميل نفسه." },
+    { q: "هل Vidkano مجاني؟", a: "أيوه. مفيش حساب ولا اشتراك ولا دفع على التحميل نفسه." },
     {
       q: "إيه المنصات المدعومة؟",
       a: "تيك توك وفيسبوك وX وإنستجرام وبينترست شغالين دلوقتي. أي رابط من موقع تاني بيترفض برسالة واضحة بدل ما يستنى. صفحة المنصات بتوضح حالة كل واحد.",
@@ -439,7 +439,7 @@ const ar: typeof en = {
     { q: "محتاج أثبّت حاجة؟", a: "لأ. كل حاجة في المتصفح، ونفس الباك اند بيتجهّز لتطبيقات أندرويد وiOS." },
     {
       q: "هاخد جودة إيه؟",
-      a: "أعلى نسخة عامة المنصة بتنشرها، وبالحدود المعروضة لكل رابط. VIDLUNO مش بيرفع الجودة ولا بيعيد ترميز الفيديو.",
+      a: "أعلى نسخة عامة المنصة بتنشرها، وبالحدود المعروضة لكل رابط. Vidkano مش بيرفع الجودة ولا بيعيد ترميز الفيديو.",
     },
     {
       q: "أقدر أنزّل فيديو خاص أو مدفوع؟",
@@ -447,7 +447,7 @@ const ar: typeof en = {
     },
     {
       q: "هل التحميل قانوني؟",
-      a: "بيعتمد على الفيديو وعلى بلدك. نزّل بس المحتوى اللي تملكه أو المرخّص لإعادة الاستخدام أو اللي صاحب الحق بيسمح بحفظه. VIDLUNO مش بيستضيف أي فيديو ومش بيمنحك حقوق عليه.",
+      a: "بيعتمد على الفيديو وعلى بلدك. نزّل بس المحتوى اللي تملكه أو المرخّص لإعادة الاستخدام أو اللي صاحب الحق بيسمح بحفظه. Vidkano مش بيستضيف أي فيديو ومش بيمنحك حقوق عليه.",
     },
     { q: "بتخزّنوا الملفات؟", a: "لأ. الملف بيتجهّز عند الطلب ويتبعت لك، وبعدها بيتشال من السيرفر." },
     {
@@ -459,17 +459,17 @@ const ar: typeof en = {
   ],
   cta: { title: "جاهز لما رابطك يبقى جاهز", sub: "الصقه فوق وخد الملف معاك.", button: "حمّل فيديو" },
   footer: {
-    about: "VIDLUNO بيحوّل رابط فيديو عام إلى ملف. معمول للسرعة، ومصمّم إنه ما يشغلكش.",
+    about: "Vidkano بيحوّل رابط فيديو عام إلى ملف. معمول للسرعة، ومصمّم إنه ما يشغلكش.",
     product: "الموقع",
     company: "الشركة",
     legal: "قانوني",
     rights: "كل الحقوق محفوظة.",
-    note: "VIDLUNO مش بيستضيف فيديوهات ومش بيمنح حقوق على أي محتوى.",
+    note: "Vidkano مش بيستضيف فيديوهات ومش بيمنح حقوق على أي محتوى.",
   },
   pages: {
     platforms: {
       title: "اللي شغّال، منصة منصة",
-      sub: "كل كارت هنا منصة VIDLUNO عارفها. العلامة بتقول حالة التكامل على النسخة المنشورة.",
+      sub: "كل كارت هنا منصة Vidkano عارفها. العلامة بتقول حالة التكامل على النسخة المنشورة.",
       rulesTitle: "الضوابط اللي بنلتزم بيها",
       rules: [
         "فيديوهات عامة فقط. بدون تسجيل دخول، بدون كوكيز حساب، وبدون بوستات خاصة.",
@@ -483,11 +483,11 @@ const ar: typeof en = {
     },
     about: {
       title: "أداة تحميل بتعمل حاجة واحدة صح",
-      intro: "VIDLUNO اتعمل لأن مواقع التحميل المعتادة بقت حيطة إعلانات وأزرار وهمية وخمس تحويلات. عندنا: خانة، نتيجة، ملف.",
+      intro: "Vidkano اتعمل لأن مواقع التحميل المعتادة بقت حيطة إعلانات وأزرار وهمية وخمس تحويلات. عندنا: خانة، نتيجة، ملف.",
       blocks: [
         {
           h: "بيعمل إيه",
-          p: "بتلصق رابط فيديو عام من واحدة من المنصات المدعومة. VIDLUNO بيتعرّف على المنصة، بيقرأ بيانات الفيديو العامة، بيعرض الجودات المنشورة، وبيبعث الملف اللي تختاره على جهازك.",
+          p: "بتلصق رابط فيديو عام من واحدة من المنصات المدعومة. Vidkano بيتعرّف على المنصة، بيقرأ بيانات الفيديو العامة، بيعرض الجودات المنشورة، وبيبعث الملف اللي تختاره على جهازك.",
         },
         {
           h: "بيرفض إيه",
@@ -511,7 +511,7 @@ const ar: typeof en = {
       opened: "المفروض تطبيق البريد اتفتح والرسالة جاهزة.",
       direct: "أو ابعت على",
     },
-    faq: { title: "الأسئلة الشائعة", sub: "أجوبة قصيرة ومباشرة عن طريقة عمل VIDLUNO." },
+    faq: { title: "الأسئلة الشائعة", sub: "أجوبة قصيرة ومباشرة عن طريقة عمل Vidkano." },
     privacy: {
       title: "سياسة الخصوصية",
       updated: "آخر تحديث: ٢٣ ديسمبر ٢٠٢٦",
@@ -519,11 +519,11 @@ const ar: typeof en = {
         {
           h: "بنجمع إيه",
           p: [
-            "VIDLUNO مفيش فيه حسابات، فمفيش بروفايل ولا قائمة إيميلات ولا باسورد تحميه. بنحتفظ بسجلات تقنية قصيرة الأجل — وقت الطلب، والمنصة اللي الرابط تابع لها، وعدّاد تقريبي بالـ IP لمنع إساءة الاستخدام. السجلات دي بتتحفظ فترة قصيرة ومش بتستخدم للإعلانات ولا للتصنيف.",
+            "Vidkano مفيش فيه حسابات، فمفيش بروفايل ولا قائمة إيميلات ولا باسورد تحميه. بنحتفظ بسجلات تقنية قصيرة الأجل — وقت الطلب، والمنصة اللي الرابط تابع لها، وعدّاد تقريبي بالـ IP لمنع إساءة الاستخدام. السجلات دي بتتحفظ فترة قصيرة ومش بتستخدم للإعلانات ولا للتصنيف.",
           ],
         },
         { h: "الروابط اللي بتبعت", p: ["الرابط اللي بتلصقه بيستخدم لغرض واحد: جلب الفيديو العام اللي بيشاور عليه. مش بينشر ولا بيتفهرس ولا بيتضاف لمكتبة عامة."] },
-        { h: "الملفات", p: ["الملفات بتتجهّز عند الطلب وبتتبعت لك. VIDLUNO مش بيحتفظ بنسخة بعد ما النقل يخلص، ومفيش أرشيف لفيديوهات اتنزّلت."] },
+        { h: "الملفات", p: ["الملفات بتتجهّز عند الطلب وبتتبعت لك. Vidkano مش بيحتفظ بنسخة بعد ما النقل يخلص، ومفيش أرشيف لفيديوهات اتنزّلت."] },
         { h: "الكوكيز", p: ["الموقع بيخزّن تفضيلين في متصفحك: اللغة والثيم، وكمان تاريخ آخر إعلان وعدده، عشان ما يتفتحش أكتر من ٣ إعلانات في اليوم. صفحاتنا نفسها مفيش عليها كوكيز إعلانات ولا أدوات تتبع خارجية، إنما الإعلان نفسه بيفتح على موقع المعلن، وكوكيز المعلن هي اللي بتنطبق هناك."] },
         {
           h: "أطراف تانية",
@@ -537,19 +537,19 @@ const ar: typeof en = {
       title: "شروط الاستخدام",
       updated: "آخر تحديث: ٢٣ ديسمبر ٢٠٢٦",
       sections: [
-        { h: "الخدمة", p: ["VIDLUNO بيساعدك تحفظ فيديو عام من منصة مدعومة على جهازك. الخدمة مقدّمة كما هي، مجاناً، وممكن تتغير أو تتوقف في أي وقت."] },
+        { h: "الخدمة", p: ["Vidkano بيساعدك تحفظ فيديو عام من منصة مدعومة على جهازك. الخدمة مقدّمة كما هي، مجاناً، وممكن تتغير أو تتوقف في أي وقت."] },
         {
           h: "الاستخدام المقبول",
-          p: ["تستخدم VIDLUNO لأغراض شخصية وقانونية. ممنوع استخدامه في انتهاك حقوق النشر، أو مضايقة حد، أو إعادة نشر محتوى مش بتاعك، أو بناء قاعدة بيانات منافسة، أو تحميل الخدمة بترافيك آلي."],
+          p: ["تستخدم Vidkano لأغراض شخصية وقانونية. ممنوع استخدامه في انتهاك حقوق النشر، أو مضايقة حد، أو إعادة نشر محتوى مش بتاعك، أو بناء قاعدة بيانات منافسة، أو تحميل الخدمة بترافيك آلي."],
         },
         { h: "حقوق النشر", p: ["إنت مسؤول عن اللي بتنزّله وعن اللي بتعمله بيه. تنزيل فيديو مش بيديك حقوق عليه. لو مش صاحب الحق أو مش معاك إذن، متنزّلوش."] },
-        { h: "المحتوى المحمي", p: ["VIDLUNO مش بيتخطى تسجيل الدخول ولا الدفع ولا الحسابات الخاصة ولا DRM. الطلبات على المحتوى ده بترجع خطأ بالتصميم."] },
+        { h: "المحتوى المحمي", p: ["Vidkano مش بيتخطى تسجيل الدخول ولا الدفع ولا الحسابات الخاصة ولا DRM. الطلبات على المحتوى ده بترجع خطأ بالتصميم."] },
         {
           h: "شروط المنصات",
-          p: ["المنصات اللي VIDLUNO بيقراها ليها شروط استخدام خاصة بها. استخدام أداة خارجية لحفظ الفيديو ممكن يتعارض مع الشروط دي، وده قرارك ومسؤوليتك."],
+          p: ["المنصات اللي Vidkano بيقراها ليها شروط استخدام خاصة بها. استخدام أداة خارجية لحفظ الفيديو ممكن يتعارض مع الشروط دي، وده قرارك ومسؤوليتك."],
         },
         { h: "التوفر", p: ["المنصات بتغيّر صفحاتها وحماياتها باستمرار. منصة ممكن تتوقف من غير إشعار، ومفيش وعد بتوفر دائم أو دعم مستمر."] },
-        { h: "المسؤولية", p: ["الخدمة مقدّمة بدون ضمانات. وبالقدر اللي يسمح به القانون، VIDLUNO مش مسؤول عن أي خسارة ناتجة عن استخدامه، بما في ذلك فقدان بيانات أو تحميل فاشل."] },
+        { h: "المسؤولية", p: ["الخدمة مقدّمة بدون ضمانات. وبالقدر اللي يسمح به القانون، Vidkano مش مسؤول عن أي خسارة ناتجة عن استخدامه، بما في ذلك فقدان بيانات أو تحميل فاشل."] },
         { h: "التغييرات", p: ["استمرارك في استخدام الموقع بعد تغيير الشروط يعني موافقتك على النسخة الجديدة."] },
       ],
     },

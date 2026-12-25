@@ -105,7 +105,7 @@ export function LandingPage({ landing }: { landing: Landing }) {
             </Link>
           </div>
           <p style={{ marginTop: 18, opacity: 0.8 }}>
-            فيديوهات عامة فقط. VIDLUNO مش بيستضيف فيديوهات ولا بيمنح حقوق على أي محتوى.{" "}
+            فيديوهات عامة فقط. Vidkano مش بيستضيف فيديوهات ولا بيمنح حقوق على أي محتوى.{" "}
             <Link href="/ar/terms">الشروط</Link> و<Link href="/ar/privacy">الخصوصية</Link>.
           </p>
           <p style={{ opacity: 0.6, fontSize: 13 }}>{site.url}</p>

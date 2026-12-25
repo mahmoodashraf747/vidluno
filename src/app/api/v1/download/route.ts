@@ -110,7 +110,7 @@ async function sweepTemp() {
     const cutoff = Date.now() - 15 * 60_000;
     await Promise.all(
       entries
-        .filter((n) => n.startsWith("vidluno-"))
+        .filter((n) => n.startsWith("vidkano-"))
         .map(async (n) => {
           const full = path.join(root, n);
           try {

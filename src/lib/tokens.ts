@@ -5,7 +5,7 @@ import crypto from "node:crypto";
  * mint a link to any URL this server can reach, so a missing secret is a hard
  * error at the moment a token is used instead of a silent weak signature.
  */
-const PLACEHOLDERS = new Set(["change-me", "vidluno-dev-secret-change-me"]);
+const PLACEHOLDERS = new Set(["change-me", "vidkano-dev-secret-change-me"]);
 
 export function tokenSecretConfigured(): boolean {
   const value = process.env.DOWNLOAD_TOKEN_SECRET;
@@ -62,7 +62,7 @@ export function safeFileName(title: string, quality: string): string {
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-")
     .replace(/^[-.]+|[-.]+$/g, "")
-    .slice(0, 70) || "vidluno-video";
+    .slice(0, 70) || "vidkano-video";
   return `${base}-${quality}.mp4`;
 }
 

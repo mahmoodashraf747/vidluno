@@ -395,7 +395,7 @@ export async function fetchDirectToTemp(
   expected: number | null,
   timeoutMs = 180_000,
 ): Promise<{ ok: true; file: string; size: number; dir: string } | { ok: false; code: string; detail: string }> {
-  const dir = path.join(os.tmpdir(), `vidluno-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
+  const dir = path.join(os.tmpdir(), `vidkano-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
   mkdirSync(dir, { recursive: true });
   const file = path.join(dir, "media.mp4");
   try {
@@ -442,7 +442,7 @@ export async function downloadToTemp(
   if (selector.startsWith("vimeo-") && vimeoIds(url)) return downloadVimeo(url, selector, timeoutMs, signal);
   const bin = ytdlpPath();
   if (!bin) return { ok: false, code: "EXTRACTOR_MISSING", detail: "" };
-  const dir = path.join(os.tmpdir(), `vidluno-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
+  const dir = path.join(os.tmpdir(), `vidkano-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
   mkdirSync(dir, { recursive: true });
   const ffmpeg = ffmpegPath();
   const args = [
@@ -482,7 +482,7 @@ async function downloadVimeo(
   timeoutMs: number,
   signal?: AbortSignal,
 ): Promise<{ ok: true; file: string; size: number; dir: string } | { ok: false; code: string; detail: string }> {
-  const dir = path.join(os.tmpdir(), `vidluno-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
+  const dir = path.join(os.tmpdir(), `vidkano-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
   mkdirSync(dir, { recursive: true });
 
   const result = await fetchVimeoInfo(url);

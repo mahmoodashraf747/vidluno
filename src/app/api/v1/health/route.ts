@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   return NextResponse.json({
     ok: true,
-    service: "vidluno-api",
+    service: "vidkano-api",
     version: "1.0.0",
     extractor: Boolean(ytdlpPath()),
     merge: Boolean(ffmpegPath()),

@@ -48,7 +48,7 @@ export function errorResponse(req: Request, code: string, status: number) {
   const html = `<!doctype html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${title} — VIDLUNO</title>
+<title>${title} — Vidkano</title>
 <style>
 :root{color-scheme:dark}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050409;color:#f4f2ff;

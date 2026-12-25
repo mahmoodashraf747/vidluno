@@ -60,8 +60,8 @@ export const PLATFORM_STATUS: Record<string, { state: PlatformState; note: Platf
   reddit: {
     state: "unavailable",
     note: {
-      en: "Reddit requires an account for its video API, and VIDLUNO uses none",
-      ar: "ريديت بتطلب حساب عشان فيديوهاتها، وVIDLUNO مش بيستخدم حسابات",
+      en: "Reddit requires an account for its video API, and Vidkano uses none",
+      ar: "ريديت بتطلب حساب عشان فيديوهاتها، وVidkano مش بيستخدم حسابات",
     },
   },
 };
@@ -83,7 +83,7 @@ export function platformStatus(id: string) {
   return PLATFORM_STATUS[id] ?? { state: "testing" as PlatformState, note: { en: "", ar: "" } };
 }
 
-/** Platforms VIDLUNO still offers. Only "unavailable" is out. */
+/** Platforms Vidkano still offers. Only "unavailable" is out. */
 export function offeredPlatformCount(): number {
   return Object.values(PLATFORM_STATUS).filter((p) => p.state !== "unavailable").length;
 }

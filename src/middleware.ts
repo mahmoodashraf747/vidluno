@@ -21,6 +21,16 @@ const PUBLIC_ASSETS = new Set([
 export function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
 
+  // Rebrand cut-over: once REBRAND_OLD_HOST and REBRAND_NEW_ORIGIN are set in
+  // the environment, every request that still arrives on the old host is sent
+  // to the new origin with a permanent redirect. Both vars unset (today) means
+  // this block does nothing at all.
+  const oldHost = process.env.REBRAND_OLD_HOST;
+  const newOrigin = process.env.REBRAND_NEW_ORIGIN;
+  if (oldHost && newOrigin && req.headers.get("host") === oldHost) {
+    return NextResponse.redirect(`${newOrigin}${pathname}${search}`, 301);
+  }
+
   if (
     pathname.startsWith("/api") ||
     pathname.startsWith("/_next")

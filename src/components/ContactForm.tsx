@@ -15,7 +15,7 @@ export function ContactForm({ dict }: { dict: Dict }) {
   function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!ready) return;
-    const subject = encodeURIComponent(`VIDLUNO — message from ${name || "a visitor"}`);
+    const subject = encodeURIComponent(`Vidkano — message from ${name || "a visitor"}`);
     const body = encodeURIComponent(`${message}\n\n— ${name}${email ? ` (${email})` : ""}`);
     window.location.href = `mailto:${site.contactEmail}?subject=${subject}&body=${body}`;
     setOpened(true);
